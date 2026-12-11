@@ -1,0 +1,330 @@
+.hc-st {
+  position: relative;
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  padding: var(--section-py) var(--gutter-x);
+  border-top: var(--border-hairline);
+  scroll-margin-top: var(--nav-h);
+  overflow: hidden;
+}
+
+.hc-st-standalone {
+  padding-top: calc(var(--nav-h) + 4rem);
+}
+
+.hc-st-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2.4rem, 5vw, 4.5rem);
+}
+
+.hc-st-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hc-st-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hc-st-copy h1,
+.hc-st-copy h2#hc-st-heading {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 84;
+  font-weight: 700;
+  font-size: clamp(2.55rem, 5.8vw, 4.55rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.hc-st-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.08em 0.18em;
+  margin: 0 -0.08em;
+}
+
+.hc-st-mask > i {
+  display: block;
+  font-style: normal;
+}
+
+.hc-st-scribble {
+  display: block;
+  width: min(195px, 46vw);
+  height: 16px;
+  margin-top: 0.6rem;
+  overflow: visible;
+}
+
+.hc-st-scribble path {
+  fill: none;
+  stroke: var(--brand-yellow);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hc-st-tabs {
+  margin-top: 1.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hc-st-tab {
+  position: relative;
+  min-height: 44px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.hc-st-tab:hover {
+  background: var(--surface-muted);
+  transform: translateY(-1px);
+}
+
+.hc-st-tab.is-active {
+  background: var(--ink-primary);
+  color: var(--brand-yellow);
+}
+
+.hc-st-tab:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.hc-st-tab-num {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  opacity: 0.65;
+}
+
+.hc-st-prog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent-warm);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hc-st-panel {
+  margin-top: 1.75rem;
+  min-height: 13.5rem;
+}
+
+.hc-st-chap-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 48;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.72rem, 2.9vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.hc-st-chap-body {
+  margin: 0.85rem 0 0;
+  max-width: 34rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.hc-st-tag {
+  margin-top: 1.15rem;
+  display: inline-block;
+  padding: 0.36rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-dashed);
+  background: var(--accent-warm);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.hc-st-stats {
+  width: 100%;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: var(--border-hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hc-st-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.hc-st-stat span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Right Arched Stage matching reference .os-stage */
+.hc-st-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hc-st-stage-box {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+}
+
+.hc-st-arch-line {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-arch);
+  border: var(--border-hairline);
+  transform: translate(16px, 16px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hc-st-arch {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-arch);
+  border: var(--border-hairline);
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.hc-st-stage-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.hc-st-sticker {
+  position: absolute;
+  z-index: 4;
+  left: -10%;
+  top: 7%;
+  width: clamp(108px, 13.5vw, 152px);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface-canvas);
+  border: 2px solid var(--ink-primary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 26px rgba(25, 25, 25, 0.16);
+  transition: background var(--duration-base) ease, transform 0.25s ease;
+}
+
+.hc-st-sticker:hover {
+  background: var(--accent-warm);
+  transform: scale(1.04);
+}
+
+.hc-st-sticker:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.hc-os-art {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.hc-os-art .ic,
+.hc-os-art .st {
+  fill: none;
+  stroke: var(--ink-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hc-os-art .fl {
+  stroke: none;
+}
+
+.hc-st-count {
+  position: absolute;
+  z-index: 4;
+  right: -6%;
+  bottom: 9%;
+  padding: 0.42rem 0.92rem;
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .hc-st-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hc-st-stage {
+    order: -1;
+  }
+
+  .hc-st-stage-box {
+    width: min(82%, 340px);
+  }
+
+  .hc-st-sticker {
+    left: -6%;
+  }
+
+  .hc-st-count {
+    right: -2%;
+  }
+
+  .hc-st-panel {
+    min-height: 0;
+  }
+}

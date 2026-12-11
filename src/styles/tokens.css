@@ -1,0 +1,80 @@
+:root {
+  /* Pizzana Brand Palette — Warm Cream canvas, Signature Yellow energy, Charcoal ink */
+  --brand-yellow: #FFC928;
+  --brand-cream: #FFF5DF;
+  --brand-charcoal: #191919;
+  --brand-tomato: #C63226;
+  --brand-basil: #36583B;
+
+  /* Semantic Surface & Ink Tokens (mapped cleanly so components inherit the palette) */
+  --surface-canvas: #FFF5DF;
+  --surface-muted: #F5E6C4;
+  --surface-card: #FFFDF6;
+  --ink-primary: #191919;
+  --ink-deep: #111111;
+  --ink-on-dark: #FFF5DF;
+  --ink-muted: rgba(25, 25, 25, 0.78);
+  --line-on-dark: rgba(255, 245, 223, 0.24);
+  --line-on-light: rgba(25, 25, 25, 0.16);
+
+  /* Accent Tokens */
+  --accent-warm: #FFC928;
+  --accent-sand: #F0DFB8;
+  --accent-soft: #C63226;
+  --accent-gold: #FFC928;
+  --accent-basil: #36583B;
+
+  /* Status & Dietary Tokens (AA/AAA checked against cream & white) */
+  --status-open: #36583B;
+  --status-open-bg: rgba(54, 88, 59, 0.1);
+  --status-closed: #C63226;
+  --status-closed-bg: rgba(198, 50, 38, 0.1);
+
+  /* Typography — Strictly 2 font families: Artisanal Editorial Serif (Fraunces Variable) + Humanist Sans (Plus Jakarta Sans) */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Borders & Radii */
+  --border-hairline: 1.5px solid var(--ink-primary);
+  --border-dashed: 1.5px dashed var(--ink-primary);
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 28px 28px;
+  --radius-arch-sm: 999px 999px 24px 24px;
+  --radius-bowl: 14px 14px 90px 90px;
+  --radius-card: 22px;
+  --radius-modal: 28px;
+  --radius-ticket: 18px;
+
+  /* Spacing & Layout */
+  --nav-h: 72px;
+  --mobile-bar-h: 66px;
+  --container-max: 1180px;
+  --container-wide: 1240px;
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 8.5vw, 7rem);
+
+  /* Shadows */
+  --shadow-nav: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 12px 26px rgba(25, 25, 25, 0.1);
+  --shadow-modal: 0 24px 50px rgba(25, 25, 25, 0.28);
+  --shadow-float: 0 10px 26px rgba(25, 25, 25, 0.24), 0 2px 8px rgba(25, 25, 25, 0.12);
+
+  /* Easing & Timing */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sweep: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --duration-fast: 240ms;
+  --duration-base: 380ms;
+  --duration-slow: 780ms;
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-decor: 3;
+  --z-sticky-tabs: 20;
+  --z-sticky-bar: 30;
+  --z-nav: 50;
+  --z-lightbox: 100;
+  --z-mobile-bar: 420;
+  --z-modal: 9990;
+  --z-preloader: 9999;
+}

@@ -1,0 +1,52 @@
+.hc-tstage {
+  --stage-shift-x: 0px;
+  --stage-ry: 0deg;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.hc-tstage.is-dragging {
+  cursor: grabbing;
+}
+
+.hc-tstage-fullbleed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: translateX(var(--stage-shift-x)) rotate(var(--stage-ry)) scale(1.06);
+  transition: transform 0.35s var(--ease-expo-out);
+}
+
+.hc-tstage-fullbleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  animation: pzStageFadeIn 0.55s var(--ease-expo-out);
+}
+
+@keyframes pzStageFadeIn {
+  from {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-tstage-fullbleed,
+  .hc-tstage-fullbleed img {
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}
