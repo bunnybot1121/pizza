@@ -18,7 +18,13 @@ export function HighlightsCarousel() {
   const inViewRef = useRef(true);
   const reducedMotionRef = useRef(false);
   const isFirstRenderRef = useRef(true);
-  const dragStateRef = useRef({ startX: 0, active: false, moved: false });
+  const dragStateRef = useRef({
+    startX: 0,
+    startY: 0,
+    active: false,
+    moved: false,
+    verticalScroll: false,
+  });
 
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -245,21 +251,41 @@ export function HighlightsCarousel() {
           aria-roledescription="carousel"
           aria-label="Signature dishes carousel. Use left and right arrow keys or drag."
           onPointerDown={(e) => {
-            dragStateRef.current = { startX: e.clientX, active: true, moved: false };
+            dragStateRef.current = {
+              startX: e.clientX,
+              startY: e.clientY,
+              active: true,
+              moved: false,
+              verticalScroll: false,
+            };
             e.currentTarget.classList.add('is-drag');
           }}
           onPointerMove={(e) => {
-            if (dragStateRef.current.active && Math.abs(e.clientX - dragStateRef.current.startX) > 8) {
-              dragStateRef.current.moved = true;
+            if (!dragStateRef.current.active) return;
+            const dx = Math.abs(e.clientX - dragStateRef.current.startX);
+            const dy = Math.abs(e.clientY - dragStateRef.current.startY);
+            if (dy > 10 && dy > dx) {
+              dragStateRef.current.verticalScroll = true;
+              dragStateRef.current.active = false;
+              e.currentTarget.classList.remove('is-drag');
+              return;
             }
+            if (dx > 8) dragStateRef.current.moved = true;
           }}
           onPointerUp={(e) => {
-            if (!dragStateRef.current.active) return;
+            if (!dragStateRef.current.active || dragStateRef.current.verticalScroll) {
+              dragStateRef.current.active = false;
+              e.currentTarget.classList.remove('is-drag');
+              return;
+            }
             const delta = e.clientX - dragStateRef.current.startX;
+            const dy = Math.abs(e.clientY - dragStateRef.current.startY);
             dragStateRef.current.active = false;
             e.currentTarget.classList.remove('is-drag');
-            if (delta < -50) selectDish(activeRef.current + 1);
-            else if (delta > 50) selectDish(activeRef.current - 1);
+            if (Math.abs(delta) > dy * 1.15) {
+              if (delta < -42) selectDish(activeRef.current + 1);
+              else if (delta > 42) selectDish(activeRef.current - 1);
+            }
           }}
           onPointerCancel={(e) => {
             dragStateRef.current.active = false;
@@ -307,8 +333,8 @@ export function HighlightsCarousel() {
                 <span>
                   {dish.price !== null ? (
                     <>
-                      <small>{cafeConfig.menu.currencySymbol}</small>
-                      {dish.price}
+                      {dish.priceSourceLabel && <small>{dish.priceSourceLabel}</small>}
+                      {dish.badgeLabel ?? `${cafeConfig.menu.currencySymbol}${dish.price}`}
                     </>
                   ) : (
                     dish.badgeLabel ?? 'Pizzana'

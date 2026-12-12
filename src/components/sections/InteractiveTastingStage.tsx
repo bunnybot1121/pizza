@@ -32,9 +32,14 @@ export function InteractiveTastingStage({
   activeChapter,
 }: InteractiveTastingStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const draggingRef = useRef(false);
-  const lastXRef = useRef(0);
-  const rotRef = useRef({ ry: 0, targetRy: 0, scale: 1 });
+  const pointerRef = useRef({
+    active: false,
+    horizontalLocked: false,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+  });
+  const rotRef = useRef({ ry: 0, targetRy: 0 });
   const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
@@ -44,12 +49,13 @@ export function InteractiveTastingStage({
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
 
     let rafId = 0;
 
     const tick = () => {
       const r = rotRef.current;
-      if (!draggingRef.current && !prefersReduced) {
+      if (!pointerRef.current.active) {
         r.targetRy *= 0.94;
       }
       r.ry += (r.targetRy - r.ry) * 0.14;
@@ -74,26 +80,53 @@ export function InteractiveTastingStage({
       role="region"
       aria-label={`Featured highlight photo: ${media.alt}`}
       onPointerDown={(e) => {
-        draggingRef.current = true;
-        lastXRef.current = e.clientX;
-        e.currentTarget.setPointerCapture(e.pointerId);
-        setDragging(true);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        pointerRef.current = {
+          active: true,
+          horizontalLocked: e.pointerType === 'mouse',
+          startX: e.clientX,
+          startY: e.clientY,
+          lastX: e.clientX,
+        };
+        if (e.pointerType === 'mouse') {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setDragging(true);
+        }
       }}
       onPointerMove={(e) => {
-        if (!draggingRef.current) return;
-        const dx = e.clientX - lastXRef.current;
-        lastXRef.current = e.clientX;
+        const p = pointerRef.current;
+        if (!p.active) return;
+
+        if (!p.horizontalLocked) {
+          const totalDx = Math.abs(e.clientX - p.startX);
+          const totalDy = Math.abs(e.clientY - p.startY);
+          if (totalDy > 8 && totalDy > totalDx) {
+            p.active = false;
+            return;
+          }
+          if (totalDx > 10 && totalDx > totalDy * 1.2) {
+            p.horizontalLocked = true;
+            setDragging(true);
+          } else {
+            return;
+          }
+        }
+
+        const dx = e.clientX - p.lastX;
+        p.lastX = e.clientX;
         rotRef.current.targetRy = Math.max(-28, Math.min(28, rotRef.current.targetRy + dx * 0.35));
       }}
       onPointerUp={(e) => {
-        draggingRef.current = false;
+        pointerRef.current.active = false;
+        pointerRef.current.horizontalLocked = false;
         setDragging(false);
         if (e.currentTarget.hasPointerCapture(e.pointerId)) {
           e.currentTarget.releasePointerCapture(e.pointerId);
         }
       }}
       onPointerCancel={() => {
-        draggingRef.current = false;
+        pointerRef.current.active = false;
+        pointerRef.current.horizontalLocked = false;
         setDragging(false);
       }}
     >
@@ -102,6 +135,8 @@ export function InteractiveTastingStage({
           key={activeChapter.id}
           src={media.src}
           alt={media.alt}
+          loading="lazy"
+          decoding="async"
           draggable={false}
         />
       </div>

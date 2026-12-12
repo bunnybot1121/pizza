@@ -99,23 +99,34 @@ export function buildMenuJsonLd() {
       col.categories.map((cat) => ({
         '@type': 'MenuSection',
         name: cat.title,
-        hasMenuItem: cat.items.map((item) => ({
-          '@type': 'MenuItem',
-          name: item.name,
-          ...(item.description ? { description: item.description } : {}),
-          ...(item.price !== null
-            ? {
-                offers: {
+        hasMenuItem: cat.items.map((item) => {
+          const offers =
+            item.variants && item.variants.length > 0
+              ? item.variants.map((v) => ({
                   '@type': 'Offer',
-                  price: item.price,
+                  name: `${v.label} (Dine-in)`,
+                  price: v.price,
                   priceCurrency: 'INR',
-                },
-              }
-            : {}),
-          ...(item.dietary === 'veg'
-            ? { suitableForDiet: 'https://schema.org/VegetarianDiet' }
-            : {}),
-        })),
+                }))
+              : item.price !== null
+                ? {
+                    '@type': 'Offer',
+                    name: item.priceNote ?? 'Dine-in',
+                    price: item.price,
+                    priceCurrency: 'INR',
+                  }
+                : undefined;
+
+          return {
+            '@type': 'MenuItem',
+            name: item.name,
+            ...(item.description ? { description: item.description } : {}),
+            ...(offers ? { offers } : {}),
+            ...(item.dietary === 'veg'
+              ? { suitableForDiet: 'https://schema.org/VegetarianDiet' }
+              : {}),
+          };
+        }),
       }))
     ),
   };

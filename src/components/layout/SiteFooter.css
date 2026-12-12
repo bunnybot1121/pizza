@@ -145,8 +145,10 @@
 
 .hc-ft-social {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   background: #FFFDF6;
   border: 1.5px solid rgba(255, 201, 40, 0.85);
@@ -250,9 +252,10 @@
   margin-top: 0.8rem;
 }
 
-.pz-ft-channel-note {
-  font-size: 0.82rem;
-  opacity: 0.65 !important;
+.pz-ft-hours-note {
+  margin-top: 0.7rem !important;
+  font-size: 0.8rem;
+  opacity: 0.72 !important;
 }
 
 .hc-ft-hours {

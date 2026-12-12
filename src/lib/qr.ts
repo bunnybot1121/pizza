@@ -249,14 +249,15 @@ function applyBestMaskAndFormat(
   }
 
   const bits = FORMAT_INFO_L[bestMask];
-  for (let i = 0; i <= 5; i += 1) modules[8][i] = ((bits >>> i) & 1) !== 0;
-  modules[8][7] = ((bits >>> 6) & 1) !== 0;
+  // ISO/IEC 18004 format placement: bit 14 (MSB) at (8,0) & (size-1,8) -> bit 0 (LSB) at (0,8) & (8,size-1)
+  for (let i = 0; i <= 5; i += 1) modules[8][i] = ((bits >>> (14 - i)) & 1) !== 0;
+  modules[8][7] = ((bits >>> 8) & 1) !== 0;
   modules[8][8] = ((bits >>> 7) & 1) !== 0;
-  modules[7][8] = ((bits >>> 8) & 1) !== 0;
-  for (let i = 9; i < 15; i += 1) modules[14 - i][8] = ((bits >>> i) & 1) !== 0;
+  modules[7][8] = ((bits >>> 6) & 1) !== 0;
+  for (let i = 9; i < 15; i += 1) modules[14 - i][8] = ((bits >>> (14 - i)) & 1) !== 0;
 
-  for (let i = 0; i < 8; i += 1) modules[8][size - 1 - i] = ((bits >>> i) & 1) !== 0;
-  for (let i = 8; i < 15; i += 1) modules[size - 15 + i][8] = ((bits >>> i) & 1) !== 0;
+  for (let i = 0; i < 7; i += 1) modules[size - 1 - i][8] = ((bits >>> (14 - i)) & 1) !== 0;
+  for (let i = 7; i < 15; i += 1) modules[8][size - 15 + i] = ((bits >>> (14 - i)) & 1) !== 0;
 }
 
 export function generateQrMatrix(text: string): boolean[][] {

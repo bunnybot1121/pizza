@@ -73,37 +73,37 @@ export function OpeningCurtain({ onRevealStart, onComplete }: OpeningCurtainProp
 
       tl.to(ribbons, {
         strokeDashoffset: 0,
-        duration: 0.52,
+        duration: 0.36,
         ease: 'power2.out',
-        stagger: 0.08,
+        stagger: 0.05,
       })
         .to(
           haloStrokes,
-          { strokeDashoffset: 0, duration: 0.54, ease: 'power2.inOut', stagger: 0.06 },
-          0.06
+          { strokeDashoffset: 0, duration: 0.38, ease: 'power2.inOut', stagger: 0.04 },
+          0.04
         )
         .to(
           '.pz-curtain-crest',
-          { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(1.75)' },
-          0.1
+          { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: 'back.out(1.75)' },
+          0.06
         )
-        .to('.pz-curtain-word', { opacity: 1, y: 0, duration: 0.36, ease: 'power3.out' }, 0.28)
+        .to('.pz-curtain-word', { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 0.16)
         .to(
           subtitleRef.current,
-          { opacity: 1, y: 0, letterSpacing: '0.2em', duration: 0.36, ease: 'power3.out' },
-          0.34
+          { opacity: 1, y: 0, letterSpacing: '0.2em', duration: 0.28, ease: 'power3.out' },
+          0.2
         )
-        .to(innerRef.current, { y: -22, opacity: 0, duration: 0.34, ease: 'power2.in' }, 1.28)
+        .to(innerRef.current, { y: -20, opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.68)
         .to(
           primaryLayerRef.current,
-          { yPercent: -115, duration: 0.72, ease: 'expo.inOut' },
-          1.42
+          { yPercent: -115, duration: 0.52, ease: 'expo.inOut' },
+          0.76
         )
-        .add(() => onRevealStart?.(), 1.65)
+        .add(() => onRevealStart?.(), 0.88)
         .to(
           creamLayerRef.current,
-          { yPercent: -115, duration: 0.72, ease: 'expo.inOut' },
-          1.56
+          { yPercent: -115, duration: 0.52, ease: 'expo.inOut' },
+          0.86
         );
     }, rootRef);
 

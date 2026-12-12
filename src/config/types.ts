@@ -23,6 +23,7 @@ export interface HighlightDish {
   name: string;
   category: string;
   price: number | null;
+  priceSourceLabel?: string;
   badgeLabel?: string;
   dietary: 'veg' | 'non-veg';
   addonNote?: string;
@@ -82,6 +83,7 @@ export interface DaySchedule {
 export interface MenuVariant {
   label: string;
   price: number;
+  dietary?: 'veg' | 'non-veg';
 }
 
 export interface MenuItem {
@@ -89,7 +91,8 @@ export interface MenuItem {
   price: number | null;
   priceNote?: string;
   description?: string;
-  dietary: 'veg' | 'non-veg';
+  dietary: 'veg' | 'non-veg' | 'both';
+  badge?: 'spicy' | 'chef' | 'special';
   featured?: boolean;
   variants?: MenuVariant[];
 }
@@ -98,7 +101,15 @@ export interface MenuCategory {
   id: string;
   title: string;
   subtitle?: string;
-  icon: 'pizza-veg' | 'pizza-nonveg' | 'sandwich' | 'salad' | 'dessert';
+  icon:
+    | 'pizza-veg'
+    | 'pizza-nonveg'
+    | 'pasta'
+    | 'appetizer'
+    | 'sandwich'
+    | 'salad'
+    | 'refresher'
+    | 'dessert';
   spotlight?: {
     title: string;
     description: string;
@@ -107,11 +118,28 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+export interface MenuCrustOption {
+  name: string;
+  note?: string;
+  addonPrice?: number;
+}
+
+export interface MenuAddonOption {
+  name: string;
+  price: number;
+}
+
 export interface MenuCollection {
   id: string;
   label: string;
   headline: string;
   subcopy: string;
+  crusts?: MenuCrustOption[];
+  addons?: MenuAddonOption[];
+  deliveryNote?: {
+    heading: string;
+    summary: string;
+  };
   categories: MenuCategory[];
   footnote: string;
 }
@@ -215,7 +243,6 @@ export interface CafeBrandConfig {
     hoursVarianceNote: string;
     serviceChips: string[];
     weeklyHours: DaySchedule[];
-    hoursSummary: [string, string][];
     timezone: string;
   };
   menu: {

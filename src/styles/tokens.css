@@ -47,7 +47,7 @@
 
   /* Spacing & Layout */
   --nav-h: 72px;
-  --mobile-bar-h: 66px;
+  --mobile-bar-h: 70px;
   --container-max: 1180px;
   --container-wide: 1240px;
   --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
@@ -73,8 +73,9 @@
   --z-sticky-tabs: 20;
   --z-sticky-bar: 30;
   --z-nav: 50;
-  --z-lightbox: 100;
   --z-mobile-bar: 420;
+  --z-nav-open: 460;
+  --z-lightbox: 500;
   --z-modal: 9990;
   --z-preloader: 9999;
 }

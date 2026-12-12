@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, Check, Copy, ExternalLink, Printer, QrCode, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, QrCode, X } from 'lucide-react';
 import { cafeConfig } from '@/config/cafe.config';
 import { generateQrMatrix } from '@/lib/qr';
 import './QrMenuModal.css';
@@ -18,30 +18,59 @@ export function QrMenuModal({
   onClose,
   targetPath = '/menu',
 }: QrMenuModalProps) {
+  const modalRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(false);
-  const [domainInput, setDomainInput] = useState(cafeConfig.siteUrl.replace(/\/$/, ''));
 
-  const cleanDomain = domainInput.trim().replace(/\/$/, '') || cafeConfig.siteUrl.replace(/\/$/, '');
-  const isTempDomain =
-    cleanDomain.includes('localhost') ||
-    cleanDomain.includes('127.0.0.1') ||
-    cleanDomain.includes('example.com') ||
-    !cleanDomain.startsWith('https://');
-
-  const menuUrl = `${cleanDomain}${targetPath}`;
+  const baseUrl = cafeConfig.siteUrl.replace(/\/$/, '');
+  const menuUrl = `${baseUrl}${targetPath}`;
   const matrix = useMemo(() => generateQrMatrix(menuUrl), [menuUrl]);
   const moduleCount = matrix.length;
+  const quietZone = 4;
 
   useEffect(() => {
     if (!isOpen) return;
-    closeBtnRef.current?.focus();
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    });
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus({ preventScroll: true });
+      previousFocusRef.current = null;
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -66,12 +95,12 @@ export function QrMenuModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="hc-qr-modal">
+      <div ref={modalRef} className="hc-qr-modal">
         <div className="hc-qr-head">
           <div className="hc-qr-title-wrap">
             <span className="hc-qr-kicker">
               <QrCode size={14} aria-hidden="true" />
-              Table Menu QR Generator
+              Digital Menu QR
             </span>
             <h3 id="hc-qr-title">Scan for Digital Menu</h3>
           </div>
@@ -86,31 +115,14 @@ export function QrMenuModal({
           </button>
         </div>
 
-        {isTempDomain && (
-          <div className="pz-qr-warn" role="status">
-            <AlertTriangle size={16} aria-hidden="true" />
-            <span>
-              <strong>Preview URL active:</strong> Do not print table QR tents for customers until
-              Pizzana&rsquo;s verified <code>https://</code> production domain is entered below.
-            </span>
-          </div>
-        )}
-
-        <div className="pz-qr-domain-field">
-          <label htmlFor="pz-qr-domain-input">Production base URL</label>
-          <input
-            id="pz-qr-domain-input"
-            type="url"
-            value={domainInput}
-            onChange={(e) => setDomainInput(e.target.value)}
-            placeholder="https://www.yourdomain.com"
-          />
-        </div>
+        <p className="hc-qr-sub">
+          Point your phone camera at the code to view Pizzana&rsquo;s Kharghar menu.
+        </p>
 
         <div className="hc-qr-card">
           <div className="hc-qr-code-frame">
             <svg
-              viewBox={`0 0 ${moduleCount + 4} ${moduleCount + 4}`}
+              viewBox={`0 0 ${moduleCount + quietZone * 2} ${moduleCount + quietZone * 2}`}
               className="hc-qr-svg"
               role="img"
               aria-label={`QR code linking to ${menuUrl}`}
@@ -118,9 +130,9 @@ export function QrMenuModal({
               <rect
                 x={0}
                 y={0}
-                width={moduleCount + 4}
-                height={moduleCount + 4}
-                fill="#FFFDF6"
+                width={moduleCount + quietZone * 2}
+                height={moduleCount + quietZone * 2}
+                fill="#FFFFFF"
                 rx={1.5}
               />
               {matrix.map((row, rIdx) =>
@@ -128,8 +140,8 @@ export function QrMenuModal({
                   dark ? (
                     <rect
                       key={`${rIdx}-${cIdx}`}
-                      x={cIdx + 2}
-                      y={rIdx + 2}
+                      x={cIdx + quietZone}
+                      y={rIdx + quietZone}
                       width={1}
                       height={1}
                       fill="#191919"
@@ -155,20 +167,6 @@ export function QrMenuModal({
         </div>
 
         <div className="hc-qr-actions">
-          <button
-            type="button"
-            className="hc-qr-action-btn"
-            disabled={isTempDomain}
-            title={
-              isTempDomain
-                ? 'Confirm a verified live https:// domain before printing'
-                : 'Print QR code tent'
-            }
-            onClick={() => window.print()}
-          >
-            <Printer size={16} aria-hidden="true" />
-            <span>{isTempDomain ? 'Confirm Domain to Print' : 'Print Table Tent'}</span>
-          </button>
           <Link href={targetPath} className="hc-qr-action-btn is-primary" onClick={onClose}>
             <span>Open Menu</span>
             <ExternalLink size={16} aria-hidden="true" />

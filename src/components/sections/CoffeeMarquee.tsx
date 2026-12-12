@@ -32,7 +32,11 @@ export function CoffeeMarquee() {
     let currentSpeed = baseSpeed;
     let halfWidth = track.scrollWidth / 2;
     let dragging = false;
+    let pointerActive = false;
+    let horizontalLocked = false;
     let activeInView = true;
+    let startX = 0;
+    let startY = 0;
     let lastX = 0;
     let lastTs = 0;
     let dragTilt = 0;
@@ -76,20 +80,49 @@ export function CoffeeMarquee() {
 
     const onDown = (e: PointerEvent) => {
       if (prefersReduced) return;
-      dragging = true;
+      pointerActive = true;
+      startX = e.clientX;
+      startY = e.clientY;
       lastX = e.clientX;
       lastTs = e.timeStamp;
-      belt.classList.add('is-grab');
-      belt.setPointerCapture(e.pointerId);
-      if (cursor) gsap.to(cursor, { scale: 0.8, duration: 0.25, ease: 'power3.out' });
+      if (e.pointerType === 'mouse') {
+        dragging = true;
+        horizontalLocked = true;
+        belt.classList.add('is-grab');
+        belt.setPointerCapture(e.pointerId);
+        if (cursor) gsap.to(cursor, { scale: 0.8, duration: 0.25, ease: 'power3.out' });
+      } else {
+        dragging = false;
+        horizontalLocked = false;
+      }
     };
 
     const onMove = (e: PointerEvent) => {
-      if (setCursorX && setCursorY && (e.pointerType === 'mouse' || dragging)) {
+      if (setCursorX && setCursorY && e.pointerType === 'mouse') {
         const rect = belt.getBoundingClientRect();
         setCursorX(e.clientX - rect.left);
         setCursorY(e.clientY - rect.top);
       }
+      if (!pointerActive) return;
+
+      if (!horizontalLocked) {
+        const totalDx = Math.abs(e.clientX - startX);
+        const totalDy = Math.abs(e.clientY - startY);
+        if (totalDy > 8 && totalDy > totalDx) {
+          pointerActive = false;
+          return;
+        }
+        if (totalDx > 10 && totalDx > totalDy * 1.25) {
+          horizontalLocked = true;
+          dragging = true;
+          lastX = e.clientX;
+          lastTs = e.timeStamp;
+          belt.classList.add('is-grab');
+        } else {
+          return;
+        }
+      }
+
       if (!dragging) return;
       const dx = e.clientX - lastX;
       const dt = Math.max(1, e.timeStamp - lastTs) / 1000;
@@ -100,6 +133,8 @@ export function CoffeeMarquee() {
     };
 
     const onUp = (e: PointerEvent) => {
+      pointerActive = false;
+      horizontalLocked = false;
       if (!dragging) return;
       dragging = false;
       belt.classList.remove('is-grab');
@@ -189,8 +224,8 @@ export function CoffeeMarquee() {
             aria-hidden="true"
             width={50}
             height={50}
-            loading="eager"
-            decoding="sync"
+            loading="lazy"
+            decoding="async"
             style={{ width: '50px', height: '50px', objectFit: 'contain' }}
           />
         </article>
@@ -205,7 +240,7 @@ export function CoffeeMarquee() {
         <img
           src={item.src}
           alt={item.alt ?? ''}
-          loading="eager"
+          loading="lazy"
           decoding="async"
         />
       </figure>

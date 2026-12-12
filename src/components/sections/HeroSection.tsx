@@ -86,28 +86,22 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
       const activeImg = sectionRef.current?.querySelectorAll('.hc-hero-img')[currentIdxRef.current];
       const tl = gsap.timeline({ paused: !isReady, defaults: { ease: 'power3.out' } });
 
-      tl.from('.hc-hero-kicker span', { yPercent: 110, duration: 0.72 }, 0.08)
-        .from('.hc-hero-line > span', { yPercent: 108, duration: 0.9, stagger: 0.14 }, 0.16)
-        .fromTo(
-          '.hc-hero-art-in',
-          { clipPath: 'inset(0% 0% 0% 100%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power4.out', clearProps: 'clipPath' },
-          0.16
-        );
+      tl.from('.hc-hero-kicker span', { y: 8, duration: 0.38, clearProps: 'transform' }, 0.02)
+        .from('.hc-hero-line > span', { y: 12, duration: 0.46, stagger: 0.06, clearProps: 'transform' }, 0.04);
 
       if (activeImg) {
-        tl.from(activeImg, { scale: 1.24, duration: 1.4, ease: 'power3.out' }, 0.16);
+        tl.from(activeImg, { scale: 1.08, duration: 0.9, ease: 'power3.out' }, 0.08);
       }
       if (squigPath) {
-        tl.to(squigPath, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut' }, 0.68);
+        tl.to(squigPath, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 0.35);
       }
 
-      tl.from('.hc-hero-copy, .hc-hero-cta', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1 }, 0.72)
-        .from('.hc-hero-outline', { opacity: 0, duration: 0.7 }, 0.84)
-        .from('.hc-hero-feat', { y: 22, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.88)
-        .from('.hc-hero-ctrl', { y: -14, opacity: 0, duration: 0.55 }, 0.98)
-        .from('.hc-hero-badge', { scale: 0, rotation: -80, duration: 0.82, ease: 'back.out(2)' }, 1.05)
-        .from('.hc-hero-sticker', { scale: 0, rotation: 14, duration: 0.82, ease: 'back.out(2.2)' }, 1.15);
+      tl.from('.hc-hero-copy, .hc-hero-cta', { y: 14, duration: 0.55, stagger: 0.07, clearProps: 'transform' }, 0.25)
+        .from('.hc-hero-outline', { opacity: 0, duration: 0.55 }, 0.4)
+        .from('.hc-hero-feat', { y: 14, duration: 0.45, stagger: 0.05, clearProps: 'transform' }, 0.45)
+        .from('.hc-hero-ctrl', { y: -10, duration: 0.45, clearProps: 'transform' }, 0.5)
+        .from('.hc-hero-badge', { scale: 0, rotation: -60, duration: 0.65, ease: 'back.out(2)' }, 0.55)
+        .from('.hc-hero-sticker', { scale: 0, rotation: 10, duration: 0.65, ease: 'back.out(2.2)' }, 0.62);
 
       introTlRef.current = tl;
 
@@ -278,9 +272,28 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
           </svg>
 
           <div className="hc-hero-ctrl" role="group" aria-label="Choose a featured dish showcase">
+            <button
+              type="button"
+              className="hc-hero-nav-btn is-prev"
+              aria-label="Previous hero dish"
+              onClick={() => switchSlide(currentIdxRef.current - 1)}
+            >
+              ‹
+            </button>
             <span className="hc-hero-tag" aria-live="polite">
               <span>{cafeConfig.hero.slides[activeIdx].tag}</span>
             </span>
+            <span className="hc-hero-step" aria-hidden="true">
+              {activeIdx + 1}/{cafeConfig.hero.slides.length}
+            </span>
+            <button
+              type="button"
+              className="hc-hero-nav-btn is-next"
+              aria-label="Next hero dish"
+              onClick={() => switchSlide(currentIdxRef.current + 1)}
+            >
+              ›
+            </button>
             <div className="hc-hero-dots">
               {cafeConfig.hero.slides.map((slide, idx) => (
                 <button

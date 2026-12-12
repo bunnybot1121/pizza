@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -12,6 +12,8 @@ export function AmbienceGallery() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   const photos = cafeConfig.ambience.photos;
 
@@ -107,13 +109,31 @@ export function AmbienceGallery() {
     return () => ctx.revert();
   }, []);
 
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+    const trigger = prevFocusRef.current;
+    prevFocusRef.current = null;
+    requestAnimationFrame(() => {
+      trigger?.focus({ preventScroll: true });
+    });
+  }, []);
+
   useEffect(() => {
     if (selectedIndex === null) return;
-    closeBtnRef.current?.focus();
+    if (!prevFocusRef.current) {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    });
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedIndex(null);
+        e.preventDefault();
+        closeLightbox();
       } else if (e.key === 'ArrowRight') {
         setSelectedIndex((prev) =>
           prev === null ? 0 : (prev + 1) % photos.length,
@@ -122,12 +142,29 @@ export function AmbienceGallery() {
         setSelectedIndex((prev) =>
           prev === null ? 0 : (prev - 1 + photos.length) % photos.length,
         );
+      } else if (e.key === 'Tab' && lightboxRef.current) {
+        const focusables = lightboxRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [selectedIndex, photos.length]);
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedIndex, photos.length, closeLightbox]);
 
   const activePhoto = selectedIndex !== null ? photos[selectedIndex] : null;
 
@@ -150,7 +187,7 @@ export function AmbienceGallery() {
       </div>
 
       <header className="hc-am-head">
-        <span className="hc-am-kicker">Atmosphere &amp; Dishes (Preview)</span>
+        <span className="hc-am-kicker">Sector 7 · Food Gallery</span>
         <h1>
           <span className="hc-am-mask">
             <i>{cafeConfig.ambience.headingLine1}</i>
@@ -162,7 +199,7 @@ export function AmbienceGallery() {
         <p className="hc-am-sub">{cafeConfig.ambience.subcopy}</p>
       </header>
 
-      <section className="hc-am-wall" aria-label="Cafe space photography gallery">
+      <section className="hc-am-wall" aria-label="Pizzana pizza and food photography gallery">
         {photos.map((photo, index) => (
           <figure
             key={photo.slot}
@@ -184,8 +221,8 @@ export function AmbienceGallery() {
               <img
                 src={photo.src}
                 alt={photo.caption}
-                loading="eager"
-                decoding="sync"
+                loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
               />
               <span className="hc-am-cap">{photo.caption}</span>
             </button>
@@ -219,19 +256,20 @@ export function AmbienceGallery() {
 
       {activePhoto && (
         <div
+          ref={lightboxRef}
           className="hc-am-lightbox"
           role="dialog"
           aria-modal="true"
           aria-label={`Viewing ${activePhoto.caption}`}
           onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedIndex(null);
+            if (e.target === e.currentTarget) closeLightbox();
           }}
         >
           <button
             ref={closeBtnRef}
             type="button"
             className="hc-am-lb-close"
-            onClick={() => setSelectedIndex(null)}
+            onClick={closeLightbox}
             aria-label="Close photo lightbox"
           >
             <X size={22} aria-hidden="true" />

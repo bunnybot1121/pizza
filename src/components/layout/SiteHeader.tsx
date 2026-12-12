@@ -12,6 +12,10 @@ import './SiteHeader.css';
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const firstDropLinkRef = useRef<HTMLAnchorElement>(null);
+  const wasMenuOpenRef = useRef(false);
+  const navigatedFromDrawerRef = useRef(false);
   const pendingHashRef = useRef<string | null>(null);
 
   const pathname = usePathname();
@@ -48,32 +52,47 @@ export function SiteHeader() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (menuOpen) {
+      wasMenuOpenRef.current = true;
+      navigatedFromDrawerRef.current = false;
       gsap.set(el, { display: 'block' });
       if (prefersReduced) {
         gsap.set(el, { clipPath: 'inset(0 0 0% 0)' });
-        return;
+      } else {
+        gsap.fromTo(
+          el,
+          { clipPath: 'inset(0 0 100% 0)' },
+          { clipPath: 'inset(0 0 0% 0)', duration: 0.38, ease: 'power3.out' }
+        );
+        gsap.fromTo(
+          el.querySelectorAll('li, .hc-drop-cta'),
+          { y: -12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.32, stagger: 0.04, delay: 0.05, ease: 'power3.out' }
+        );
       }
-      gsap.fromTo(
-        el,
-        { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 0% 0)', duration: 0.5, ease: 'power3.out' }
-      );
-      gsap.fromTo(
-        el.querySelectorAll('li, .hc-drop-cta'),
-        { y: -14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, delay: 0.08, ease: 'power3.out' }
-      );
-    } else if (prefersReduced) {
-      gsap.set(el, { display: 'none' });
-    } else {
-      gsap.to(el, {
-        clipPath: 'inset(0 0 100% 0)',
-        duration: 0.3,
-        ease: 'power3.in',
-        onComplete: () => {
-          gsap.set(el, { display: 'none' });
-        },
+      requestAnimationFrame(() => {
+        firstDropLinkRef.current?.focus({ preventScroll: true });
       });
+    } else {
+      if (wasMenuOpenRef.current) {
+        wasMenuOpenRef.current = false;
+        if (!navigatedFromDrawerRef.current) {
+          requestAnimationFrame(() => {
+            burgerRef.current?.focus({ preventScroll: true });
+          });
+        }
+      }
+      if (prefersReduced) {
+        gsap.set(el, { display: 'none' });
+      } else {
+        gsap.to(el, {
+          clipPath: 'inset(0 0 100% 0)',
+          duration: 0.24,
+          ease: 'power3.in',
+          onComplete: () => {
+            gsap.set(el, { display: 'none' });
+          },
+        });
+      }
     }
   }, [menuOpen]);
 
@@ -151,8 +170,13 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    fromDrawer = false
+  ) => {
     e.preventDefault();
+    if (fromDrawer) navigatedFromDrawerRef.current = true;
     setMenuOpen(false);
 
     if (href.includes('#')) {
@@ -187,7 +211,12 @@ export function SiteHeader() {
   };
 
   return (
-    <header ref={headerRef} className={`hc-nav${scrolled || menuOpen ? ' is-scrolled' : ''}`}>
+    <header
+      ref={headerRef}
+      className={`hc-nav${scrolled || menuOpen ? ' is-scrolled' : ''}${
+        menuOpen ? ' is-menu-open' : ''
+      }`}
+    >
       <div className="hc-nav-bar">
         <Link
           href="/"
@@ -242,6 +271,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={burgerRef}
           type="button"
           className={`hc-nav-burger${menuOpen ? ' is-open' : ''}`}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -256,13 +286,14 @@ export function SiteHeader() {
 
       <div ref={dropRef} id="hc-mobile-drawer" className="hc-nav-drop" aria-hidden={!menuOpen}>
         <ul>
-          {cafeConfig.navLinks.map((item) => (
+          {cafeConfig.navLinks.map((item, idx) => (
             <li key={item.href}>
               <a
+                ref={idx === 0 ? firstDropLinkRef : undefined}
                 href={item.href}
                 className={`hc-drop-row${activeHref === item.href ? ' is-cur' : ''}`}
                 tabIndex={menuOpen ? 0 : -1}
-                onClick={(e) => handleNavClick(e, item.href)}
+                onClick={(e) => handleNavClick(e, item.href, true)}
               >
                 <span>{item.label}</span>
                 <span className="hc-drop-arr" aria-hidden="true">

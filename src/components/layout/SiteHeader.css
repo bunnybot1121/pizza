@@ -16,6 +16,10 @@
   box-shadow: var(--shadow-nav);
 }
 
+.hc-nav.is-menu-open {
+  z-index: var(--z-nav-open);
+}
+
 .hc-nav-bar {
   height: var(--nav-h);
   display: flex;
@@ -170,7 +174,11 @@
   display: none;
   background: var(--ink-deep);
   border-bottom: 2px solid var(--brand-yellow);
-  padding: 0.5rem var(--gutter-x) 1.5rem;
+  padding: 0.4rem var(--gutter-x) calc(1.35rem + env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .hc-nav-drop ul {
@@ -236,5 +244,16 @@
   }
   .hc-nav-burger {
     display: block;
+  }
+}
+
+@media (max-height: 660px) and (max-width: 880px) {
+  .hc-drop-row {
+    min-height: 44px;
+    padding: 0.6rem 0.95rem;
+    font-size: 1.25rem;
+  }
+  .hc-drop-cta {
+    margin-top: 0.85rem;
   }
 }

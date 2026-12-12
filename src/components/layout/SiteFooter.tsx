@@ -5,6 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cafeConfig } from '@/config/cafe.config';
+import { getHoursSummary } from '@/lib/hours';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { DistrictLogo, GoogleMapsLogo, SwiggyLogo } from '@/components/brand/PlatformLogos';
 import { PillButton } from '@/components/ui/PillButton';
@@ -97,6 +98,7 @@ export function SiteFooter() {
   };
 
   const handleMagneticLeave = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.to(e.currentTarget, {
       x: 0,
       y: 0,
@@ -104,6 +106,8 @@ export function SiteFooter() {
       ease: 'elastic.out(1, 0.4)',
     });
   };
+
+  const hoursSummary = getHoursSummary(cafeConfig.location.weeklyHours);
 
   return (
     <footer ref={footerRef} id="footer" className="hc-ft">
@@ -204,21 +208,19 @@ export function SiteFooter() {
               {cafeConfig.location.phoneDisplay}
             </a>
           </p>
-          <p className="pz-ft-channel-note">
-            Social &amp; WhatsApp links awaiting owner confirmation.
-          </p>
         </div>
 
         <div className="hc-ft-col">
           <h3>OPEN</h3>
           <div className="hc-ft-hours">
-            {cafeConfig.location.hoursSummary.map(([days, hours]) => (
+            {hoursSummary.map(([days, hours]) => (
               <React.Fragment key={days}>
                 <span>{days}</span>
                 <span>{hours}</span>
               </React.Fragment>
             ))}
           </div>
+          <p className="pz-ft-hours-note">Friday late hours vary · call ahead</p>
         </div>
       </div>
 
@@ -229,7 +231,14 @@ export function SiteFooter() {
         <button
           type="button"
           className="hc-ft-up"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth',
+            })
+          }
         >
           Back to top <span aria-hidden="true">↑</span>
         </button>

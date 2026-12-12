@@ -17,6 +17,46 @@ export interface LiveOpenStatus {
   todayIndex: number;
 }
 
+const SHORT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
+
+/**
+ * Derives a compact grouped hours summary directly from `weeklyHours`
+ * so footer and location sections share one single source of truth.
+ */
+export function getHoursSummary(weeklyHours: DaySchedule[]): [string, string][] {
+  if (!weeklyHours.length) return [];
+  const groups: { start: number; end: number; text: string }[] = [];
+
+  weeklyHours.forEach((entry, idx) => {
+    const text =
+      entry.open !== null && entry.close !== null
+        ? `${formatMinutes(entry.open)} – ${formatMinutes(entry.close)}`
+        : 'Closed';
+    const prev = groups[groups.length - 1];
+    if (prev && prev.text === text) {
+      prev.end = idx;
+    } else {
+      groups.push({ start: idx, end: idx, text });
+    }
+  });
+
+  return groups.map((g) => {
+    const startLabel = SHORT_DAYS[g.start] ?? weeklyHours[g.start]?.day.slice(0, 3) ?? '';
+    const endLabel = SHORT_DAYS[g.end] ?? weeklyHours[g.end]?.day.slice(0, 3) ?? '';
+    return [g.start === g.end ? startLabel : `${startLabel} – ${endLabel}`, g.text];
+  });
+}
+
+/**
+ * Derives a deterministic SSR-safe fallback status label from `weeklyHours`
+ * before client hydration computes the live `Asia/Kolkata` status.
+ */
+export function getFallbackHoursLabel(weeklyHours: DaySchedule[]): string {
+  const summary = getHoursSummary(weeklyHours);
+  if (!summary.length) return 'Check opening hours below';
+  return summary.map(([days, hrs]) => `${days}: ${hrs}`).join(' · ');
+}
+
 /**
  * Evaluates current open/closed status in the configured timezone,
  * including support for closing times after midnight (close > 1440).

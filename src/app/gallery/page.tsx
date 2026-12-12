@@ -5,7 +5,7 @@ import { AmbienceGallery } from '@/components/sections/AmbienceGallery';
 
 export const metadata = buildPageMetadata({
   title: 'Gallery — Pizzana Sector 7 Kharghar',
-  description: `Explore the visual direction, table spread previews, and pizzeria mood of ${cafeConfig.brand.name} in Sector 7, Kharghar, Navi Mumbai.`,
+  description: `Browse 18 photos of Veg & Non-Veg pizzas, toasted crust bites, and table spreads from ${cafeConfig.brand.name} in Sector 7, Kharghar, Navi Mumbai.`,
   path: '/gallery',
 });
 

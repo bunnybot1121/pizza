@@ -189,7 +189,11 @@
 @media (prefers-reduced-motion: reduce) {
   .hc-cm-belt {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     padding: 0 var(--gutter-x);
+  }
+  .hc-cm-set[aria-hidden="true"] {
+    display: none;
   }
   .hc-cm-card {
     transform: none;

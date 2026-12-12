@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { DistrictLogo, GoogleMapsLogo, SwiggyLogo } from '@/components/brand/PlatformLogos';
 import { cafeConfig } from '@/config/cafe.config';
-import { formatMinutes, getLiveCafeStatus } from '@/lib/hours';
+import { formatMinutes, getFallbackHoursLabel, getLiveCafeStatus } from '@/lib/hours';
 import { QrMenuModal } from '@/components/ui/QrMenuModal';
 import './FindUsSection.css';
 
@@ -114,16 +114,16 @@ export function FindUsSection() {
   const copyBtnRef = useRef<HTMLButtonElement | null>(null);
   const swingResetTimerRef = useRef<number | null>(null);
 
-  const [status, setStatus] = useState<StatusState>({
+  const loc = cafeConfig.location;
+
+  const [status, setStatus] = useState<StatusState>(() => ({
     isOpen: true,
-    label: 'Daily 1:00 pm – 11:45 pm',
+    label: getFallbackHoursLabel(loc.weeklyHours),
     todayIndex: -1,
-  });
+  }));
   const [copiedAddr, setCopiedAddr] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [mapActive, setMapActive] = useState(false);
-
-  const loc = cafeConfig.location;
 
   useEffect(() => {
     const update = () => {
@@ -238,7 +238,10 @@ export function FindUsSection() {
     try {
       await navigator.clipboard.writeText(loc.addressLines.join(', '));
       setCopiedAddr(true);
-      if (copyBtnRef.current) {
+      if (
+        copyBtnRef.current &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         gsap.fromTo(copyBtnRef.current, { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' });
       }
       window.setTimeout(() => setCopiedAddr(false), 2000);
@@ -248,6 +251,7 @@ export function FindUsSection() {
   };
 
   const kickSign = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.fromTo(
       '.hc-fu-kick',
       { rotation: 16 },
@@ -293,9 +297,7 @@ export function FindUsSection() {
           <div className="hc-fu-info">
             <div className="hc-fu-kicker">
               <span className="hc-fu-label">SECTOR 7 · KHARGHAR</span>
-              <span className="hc-fu-placeholder-tag">
-                {loc.latitude}, {loc.longitude}
-              </span>
+              <span className="hc-fu-badge-pill">Swarna Society</span>
             </div>
 
             <address className="hc-fu-addr">
@@ -423,10 +425,10 @@ export function FindUsSection() {
                   />
                   <div className="hc-fu-preview-overlay">
                     <span className="hc-fu-overlay-badge">
-                      Swarna Society · 19.0355° N, 73.0634° E
+                      Swarna Society · Sector 7
                     </span>
                     <p className="hc-fu-overlay-copy">
-                      On-demand Google Map kept unloaded initially for fast mobile speed.
+                      Shop No. 19, Kharghar, Navi Mumbai. Tap below to open the interactive map.
                     </p>
                     <button
                       type="button"

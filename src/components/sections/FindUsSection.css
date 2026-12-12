@@ -110,7 +110,7 @@
   color: var(--ink-muted);
 }
 
-.hc-fu-placeholder-tag {
+.hc-fu-badge-pill {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;

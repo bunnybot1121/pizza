@@ -6,7 +6,7 @@ import { CoffeeMarquee } from '@/components/sections/CoffeeMarquee';
 
 export const metadata = buildPageMetadata({
   title: 'About Pizzana — Kharghar Pizzeria',
-  description: `Inside ${cafeConfig.brand.name} in Swarna Society, Sector 7, Kharghar: veg & non-veg pizzas, pizza-crust sandwiches, salads, and late-evening dining.`,
+  description: `About ${cafeConfig.brand.name} in Swarna Society, Sector 7, Kharghar: veg & non-veg pizzas, pizza-crust sandwiches, salads, and late-evening dining.`,
   path: '/about',
 });
 

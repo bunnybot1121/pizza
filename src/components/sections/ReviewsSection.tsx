@@ -79,7 +79,7 @@ export function ReviewsSection() {
                 variant="solid"
                 showArrow
               >
-                Leave Google Feedback
+                View on Google Maps
               </PillButton>
               <PillButton href={location.districtBookUrl} external variant="ghost">
                 Reserve on District
