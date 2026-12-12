@@ -795,6 +795,7 @@ export const cafeConfig: CafeBrandConfig = {
             title: 'Pasta',
             subtitle: 'Penne / Fusilli / Spaghetti · Veg or Non-Veg',
             icon: 'pasta',
+            badgeImage: '/images/gen_pasta_bowl.webp',
             items: [
               {
                 name: 'Alfredo (White Sauce)',
@@ -968,6 +969,7 @@ export const cafeConfig: CafeBrandConfig = {
             title: 'Refreshers',
             subtitle: 'Chilled Sodas & Mojitos · Dine-in',
             icon: 'refresher',
+            badgeImage: '/images/gen_mint_mojito.webp',
             items: [
               {
                 name: 'Classic Lime Soda',

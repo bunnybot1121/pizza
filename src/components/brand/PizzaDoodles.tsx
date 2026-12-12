@@ -382,70 +382,18 @@ export function StoryStickerArt({
 const MENU_CATEGORY_BADGE_SRC: Record<string, string> = {
   'pizza-veg': '/images/brand/sticker-pizza.webp',
   'pizza-nonveg': '/images/brand/sticker-nonveg-pizza.webp',
+  pasta: '/images/brand/sticker-pasta.webp',
+  appetizer: '/images/brand/sticker-appetizer.webp',
   sandwich: '/images/brand/sticker-sandwich.webp',
   salad: '/images/brand/sticker-salad.webp',
+  refresher: '/images/brand/sticker-refresher.webp',
   dessert: '/images/brand/sticker-dessert.webp',
 };
-
-function CategoryCustomBadgeSvg({ icon }: { icon: string }) {
-  if (icon === 'pasta') {
-    return (
-      <svg viewBox="0 0 46 46" className="hc-mp-mc-img" fill="none" aria-hidden="true">
-        <circle cx="23" cy="23" r="21" fill="#FFC928" stroke="#191919" strokeWidth="2" />
-        <path
-          d="M11 24C11 30.6 16.4 35 23 35C29.6 35 35 30.6 35 24H11Z"
-          fill="#FFF5DF"
-          stroke="#191919"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M14 21C16 17.5 19.5 17.5 21.5 21M20.5 21C22.5 17 26.5 17 28.5 21M27 21C28.5 18 31 18 32.5 21"
-          stroke="#191919"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path d="M18 14L27 11M20 16.5L29 13.5" stroke="#191919" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (icon === 'appetizer') {
-    return (
-      <svg viewBox="0 0 46 46" className="hc-mp-mc-img" fill="none" aria-hidden="true">
-        <circle cx="23" cy="23" r="21" fill="#FFC928" stroke="#191919" strokeWidth="2" />
-        <rect x="11" y="18" width="24" height="12" rx="4" fill="#FFF5DF" stroke="#191919" strokeWidth="2" />
-        <path d="M17 18V30M23 18V30M29 18V30" stroke="#191919" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M15 14C15.5 12 17 12 17.5 14M22 13C22.5 11 24 11 24.5 13M28.5 14C29 12 30.5 12 31 14" stroke="#191919" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (icon === 'refresher') {
-    return (
-      <svg viewBox="0 0 46 46" className="hc-mp-mc-img" fill="none" aria-hidden="true">
-        <circle cx="23" cy="23" r="21" fill="#FFC928" stroke="#191919" strokeWidth="2" />
-        <path
-          d="M16 17H30L28 34H18L16 17Z"
-          fill="#FFF5DF"
-          stroke="#191919"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M25 17L28.5 10.5H32" stroke="#191919" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="22" cy="25" r="2.2" fill="#FFC928" stroke="#191919" strokeWidth="1.4" />
-        <circle cx="25.5" cy="29.5" r="1.5" fill="#191919" />
-      </svg>
-    );
-  }
-  return null;
-}
 
 /**
  * Hand-illustrated category badge medallions rendered on /menu headers.
  */
 export function MenuCategoryBadgeIcon({ icon }: { icon: string }) {
-  const custom = CategoryCustomBadgeSvg({ icon });
-  if (custom) return custom;
-
   const src = MENU_CATEGORY_BADGE_SRC[icon] ?? MENU_CATEGORY_BADGE_SRC.dessert;
   return (
     <img
