@@ -308,30 +308,53 @@
   overflow: visible;
 }
 
-.hc-hero-badge-bg path {
+.hc-hero-badge-bg .pz-seal-scallop {
   fill: var(--brand-yellow);
   stroke: var(--ink-primary);
   stroke-width: 1.8;
 }
 
+.hc-hero-badge-bg .pz-seal-dash {
+  fill: none;
+  stroke: var(--ink-primary);
+  stroke-width: 1.15;
+  stroke-dasharray: 2.5 2.5;
+  opacity: 0.48;
+}
+
+.hc-hero-badge-bg .pz-seal-core {
+  fill: var(--surface-canvas);
+  stroke: var(--ink-primary);
+  stroke-width: 1.6;
+}
+
+.hc-hero-badge-bg .pz-seal-veg {
+  fill: var(--surface-card);
+  stroke: var(--status-open);
+  stroke-width: 1.8;
+}
+
+.hc-hero-badge-bg .pz-seal-veg-fill {
+  fill: var(--status-open);
+}
+
+.hc-hero-badge-bg .pz-seal-nonveg {
+  fill: var(--surface-card);
+  stroke: var(--status-closed);
+  stroke-width: 1.8;
+}
+
+.hc-hero-badge-bg .pz-seal-nonveg-fill {
+  fill: var(--status-closed);
+}
+
 .hc-hero-ring text {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: 8.8px;
+  letter-spacing: 0.145em;
   fill: var(--ink-primary);
   text-transform: uppercase;
-}
-
-.pz-dual-diet {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px;
-  border-radius: 8px;
-  background: var(--surface-canvas);
-  border: 1.5px solid var(--ink-primary);
 }
 
 .hc-hero-sticker {
@@ -507,7 +530,7 @@
     padding-left: 0.7rem;
   }
   .hc-hero-badge {
-    width: 76px;
+    width: clamp(80px, 21vw, 90px);
     right: 0.65rem;
     bottom: 0.7rem;
   }

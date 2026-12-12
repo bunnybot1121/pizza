@@ -335,18 +335,18 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
 
           <div className="hc-hero-badge" aria-hidden="true">
             <svg className="hc-hero-badge-bg" viewBox="0 0 120 120">
-              <path d={scallopPath} />
+              <path className="pz-seal-scallop" d={scallopPath} />
               <circle
+                className="pz-seal-dash"
                 cx="60"
                 cy="60"
-                r="45.5"
-                fill="none"
-                stroke="#191919"
-                strokeWidth="1.15"
-                strokeDasharray="2.5 2.5"
-                opacity="0.48"
+                r="46"
               />
-              <circle cx="60" cy="60" r="26.5" fill="#FFF5DF" stroke="#191919" strokeWidth="1.5" />
+              <circle className="pz-seal-core" cx="60" cy="60" r="27" />
+              <rect className="pz-seal-veg" x="41.5" y="52.5" width="15" height="15" rx="2.5" />
+              <circle className="pz-seal-veg-fill" cx="49" cy="60" r="3.6" />
+              <rect className="pz-seal-nonveg" x="63.5" y="52.5" width="15" height="15" rx="2.5" />
+              <polygon className="pz-seal-nonveg-fill" points="71,56 75.2,63.5 66.8,63.5" />
             </svg>
             <svg className="hc-hero-ring" viewBox="0 0 120 120">
               <defs>
@@ -356,10 +356,6 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
                 <textPath href="#hc-seal-circle">{cafeConfig.brand.sealText}</textPath>
               </text>
             </svg>
-            <span className="pz-dual-diet">
-              <span className="pz-diet-mark pz-diet-mark--veg" />
-              <span className="pz-diet-mark pz-diet-mark--non-veg" />
-            </span>
           </div>
         </div>
       </div>
