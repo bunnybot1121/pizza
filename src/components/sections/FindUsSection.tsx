@@ -145,47 +145,48 @@ export function FindUsSection() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: '.hc-fu-head', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: '.hc-fu-head', start: 'top 95%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .from('.hc-fu-head h2 i', { yPercent: 108, duration: 1, stagger: 0.12 })
+        .from('.hc-fu-head h2 i', { yPercent: 108, duration: 0.6, stagger: 0.08 })
         .from(
           '.hc-fu-status',
-          { y: 16, opacity: 0, scale: 0.92, duration: 0.7, ease: 'back.out(2)' },
-          0.35
+          { y: 12, opacity: 0, scale: 0.94, duration: 0.45, ease: 'back.out(1.8)', clearProps: 'transform,opacity' },
+          0.12
         );
 
       gsap
         .timeline({
-          scrollTrigger: { trigger: '.hc-fu-stage', start: 'top 80%', once: true },
+          scrollTrigger: { trigger: '.hc-fu-stage', start: 'top 95%', once: true },
           defaults: { ease: 'power3.out' },
         })
         .from('.hc-fu-arch-frame', {
           clipPath: 'inset(100% 0% 0% 0%)',
-          duration: 1.3,
+          duration: 0.85,
           clearProps: 'clipPath',
         })
-        .from('.hc-fu-arch-line', { opacity: 0, x: -16, y: -16, duration: 0.9 }, 0.3)
+        .from('.hc-fu-arch-line', { opacity: 0, x: -12, y: -12, duration: 0.6, clearProps: 'transform,opacity' }, 0.15)
         .fromTo(
           '.hc-fu-kick',
           { rotation: -20 },
-          { rotation: 0, duration: 1.5, ease: 'elastic.out(1, 0.38)', svgOrigin: '85 10' },
-          0.25
+          { rotation: 0, duration: 1.2, ease: 'elastic.out(1, 0.38)', svgOrigin: '85 10' },
+          0.15
         );
 
       gsap
         .timeline({
-          scrollTrigger: { trigger: '.hc-fu-info', start: 'top 82%', once: true },
+          scrollTrigger: { trigger: '.hc-fu-info', start: 'top 96%', once: true },
           defaults: { ease: 'power3.out' },
         })
         .from('.hc-fu-kicker, .hc-fu-addr, .hc-fu-actions, .hc-fu-chips', {
-          y: 22,
+          y: 16,
           opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
+          duration: 0.45,
+          stagger: 0.06,
+          clearProps: 'transform,opacity',
         })
-        .from('.hc-fu-hours .hc-fu-label', { y: 14, opacity: 0, duration: 0.6 }, 0.45)
-        .from('.hc-fu-hour-row', { y: 18, opacity: 0, duration: 0.6, stagger: 0.07 }, 0.55);
+        .from('.hc-fu-hours .hc-fu-label', { y: 10, opacity: 0, duration: 0.35, clearProps: 'transform,opacity' }, 0.18)
+        .from('.hc-fu-hour-row', { y: 10, opacity: 0, duration: 0.35, stagger: 0.03, clearProps: 'transform,opacity' }, 0.22);
 
       gsap.fromTo(
         '.hc-fu-sway',

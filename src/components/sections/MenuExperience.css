@@ -1,5 +1,5 @@
 .hc-mp {
-  --mp-bar-h: 58px;
+  --mp-bar-h: 52px;
   position: relative;
   min-height: 100svh;
   background: var(--surface-canvas);
@@ -19,7 +19,7 @@
 .hc-mp-bar-inner {
   max-width: var(--container-wide);
   margin: 0 auto;
-  padding: 0.42rem var(--gutter-x);
+  padding: 0.25rem var(--gutter-x);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -132,7 +132,7 @@
 }
 
 .hc-mp-cats-scroll {
-  padding: 0.38rem var(--gutter-x);
+  padding: 0.26rem var(--gutter-x);
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
@@ -227,7 +227,7 @@
 .hc-mp-hero {
   max-width: var(--container-wide);
   margin: 0 auto;
-  padding: clamp(1.35rem, 3.2vw, 2.4rem) var(--gutter-x) clamp(1.15rem, 2.5vw, 1.8rem);
+  padding: clamp(0.9rem, 1.9vw, 1.35rem) var(--gutter-x) clamp(0.85rem, 1.8vw, 1.2rem);
 }
 
 .hc-mp-hero.is-compact-search {
@@ -252,7 +252,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 .pz-mp-back-link {
@@ -320,21 +320,21 @@
 }
 
 .hc-mp-hero .pz-mp-tagline {
-  margin: 0.2rem 0 0;
+  margin: 0.15rem 0 0;
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 84;
   font-weight: 600;
-  font-size: clamp(2.35rem, 5.8vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.3vw, 3.65rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
 
 .pz-mp-seo-h1 {
-  margin: 0.55rem 0 0;
+  margin: 0.42rem 0 0;
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 36;
   font-weight: 700;
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.28rem, 2vw, 1.65rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
@@ -353,10 +353,10 @@
 }
 
 .hc-mp-sub {
-  margin: 0.75rem 0 0;
-  max-width: 42rem;
-  font-size: 1rem;
-  line-height: 1.55;
+  margin: 0.48rem 0 0;
+  max-width: 44rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
@@ -718,6 +718,55 @@
 
 .pz-delivery-list {
   margin-top: 0.75rem;
+}
+
+@media (min-width: 901px) {
+  .hc-mp-grid.is-full-grid #cat-veg-pizzas {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .hc-mp-grid.is-full-grid #cat-nonveg-pizzas {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hc-mp-grid.is-full-grid .pz-grid-crust {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .hc-mp-grid.is-full-grid #cat-pasta {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .hc-mp-grid.is-full-grid #cat-appetizers {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .hc-mp-grid.is-full-grid #cat-crust-sandwiches {
+    grid-column: 1;
+    grid-row: 4 / span 2;
+  }
+  .hc-mp-grid.is-full-grid #cat-refreshers {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .hc-mp-grid.is-full-grid .pz-grid-addons {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  .hc-mp-grid.is-full-grid #cat-salads {
+    grid-column: 1;
+    grid-row: 6;
+  }
+  .hc-mp-grid.is-full-grid #cat-desserts {
+    grid-column: 2;
+    grid-row: 6;
+  }
+  .pz-delivery-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
+    row-gap: 0.6rem;
+  }
 }
 
 .hc-mp-footnote {

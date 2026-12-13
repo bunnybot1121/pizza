@@ -28,14 +28,14 @@ export function ReviewsSection() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: root, start: 'top 80%', once: true },
+          scrollTrigger: { trigger: root, start: 'top 95%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .from('.hc-rv-kicker', { y: 14, opacity: 0, duration: 0.6 })
-        .from('.hc-rv-mask > i', { yPercent: 108, duration: 0.95, stagger: 0.12 }, 0.1)
-        .from('.hc-rv-sub, .hc-rv-notice', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.35)
-        .from('.hc-rv-head-right > *', { y: 18, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.4)
-        .from('.pz-vh-card', { y: 32, opacity: 0, duration: 0.75, stagger: 0.12, clearProps: 'transform,opacity' }, 0.45);
+        .from('.hc-rv-kicker', { y: 10, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' })
+        .from('.hc-rv-mask > i', { yPercent: 108, duration: 0.55, stagger: 0.08 }, 0.05)
+        .from('.hc-rv-sub, .hc-rv-notice', { y: 14, opacity: 0, duration: 0.4, stagger: 0.05, clearProps: 'transform,opacity' }, 0.12)
+        .from('.hc-rv-head-right > *', { y: 14, opacity: 0, duration: 0.4, stagger: 0.06, clearProps: 'transform,opacity' }, 0.15)
+        .from('.pz-vh-card', { y: 22, opacity: 0, duration: 0.45, stagger: 0.07, clearProps: 'transform,opacity' }, 0.18);
     }, root);
 
     return () => ctx.revert();

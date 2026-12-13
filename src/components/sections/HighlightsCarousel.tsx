@@ -131,24 +131,24 @@ export function HighlightsCarousel() {
 
       gsap
         .timeline({
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 74%', once: true },
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 94%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .from('.hc-mh-head h2 i', { yPercent: 105, duration: 0.95, stagger: 0.12 })
-        .from('.hc-mh-sub', { y: 20, opacity: 0, duration: 0.75 }, 0.25)
-        .from('.hc-mh-stage', { y: 80, opacity: 0, duration: 1 }, 0.3)
-        .from('.hc-mh-ctrl, .hc-mh-cta', { y: 18, opacity: 0, duration: 0.65, stagger: 0.1 }, 0.75);
+        .from('.hc-mh-head h2 i', { yPercent: 105, duration: 0.6, stagger: 0.08 })
+        .from('.hc-mh-sub', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, 0.1)
+        .from('.hc-mh-stage', { y: 40, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' }, 0.14)
+        .from('.hc-mh-ctrl, .hc-mh-cta', { y: 14, opacity: 0, duration: 0.45, stagger: 0.06, clearProps: 'transform,opacity' }, 0.24);
 
       gsap
         .timeline({
-          scrollTrigger: { trigger: '.hc-mh-combos', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: '.hc-mh-combos', start: 'top 95%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .from('.hc-mh-combos h3', { y: 20, opacity: 0, duration: 0.65 })
+        .from('.hc-mh-combos h3', { y: 16, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' })
         .from(
           '.hc-mh-ticket',
-          { y: 28, opacity: 0, rotation: 3.5, duration: 0.75, stagger: 0.12, ease: 'back.out(1.6)' },
-          0.18
+          { y: 20, opacity: 0, rotation: 2.5, duration: 0.5, stagger: 0.08, ease: 'back.out(1.4)', clearProps: 'transform,opacity' },
+          0.1
         );
 
       ScrollTrigger.create({

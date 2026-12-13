@@ -258,6 +258,55 @@ export function MenuExperience() {
   };
 
   const currency = cafeConfig.menu.currencySymbol;
+  const isUnfilteredFull =
+    !isSearching &&
+    dietFilter === 'all' &&
+    Boolean(activeCollection.crusts || activeCollection.addons);
+
+  const crustCard = activeCollection.crusts ? (
+    <section
+      className="hc-mp-cat-card pz-custom-card pz-grid-crust"
+      aria-labelledby="crust-heading"
+    >
+      <h2 id="crust-heading" className="pz-custom-heading">
+        Choose Your Crust
+      </h2>
+      <ul className="pz-custom-list">
+        {activeCollection.crusts.map((crust) => (
+          <li key={crust.name} className="pz-custom-row">
+            <span>{crust.name}</span>
+            <b>
+              {crust.addonPrice
+                ? `+${currency}${crust.addonPrice}`
+                : crust.note ?? 'Included'}
+            </b>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null;
+
+  const addonsCard = activeCollection.addons ? (
+    <section
+      className="hc-mp-cat-card pz-custom-card pz-grid-addons"
+      aria-labelledby="addons-heading"
+    >
+      <h2 id="addons-heading" className="pz-custom-heading">
+        Make It Yours
+      </h2>
+      <ul className="pz-custom-list">
+        {activeCollection.addons.map((addon) => (
+          <li key={addon.name} className="pz-custom-row">
+            <span>{addon.name}</span>
+            <b>
+              {currency}
+              {addon.price}
+            </b>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null;
 
   return (
     <div ref={rootRef} className="hc-mp">
@@ -442,7 +491,7 @@ export function MenuExperience() {
             </button>
           </div>
         ) : (
-          <div className="hc-mp-grid">
+          <div className={`hc-mp-grid${isUnfilteredFull ? ' is-full-grid' : ''}`}>
             {filteredCategories.map((cat) => {
               const columnLabels = getSharedMatrixColumns(cat.items);
               const isMatrix = columnLabels.length >= 2;
@@ -578,55 +627,15 @@ export function MenuExperience() {
                 </section>
               );
             })}
+            {isUnfilteredFull && crustCard}
+            {isUnfilteredFull && addonsCard}
           </div>
         )}
 
-        {!isSearching && (activeCollection.crusts || activeCollection.addons) && (
+        {!isSearching && !isUnfilteredFull && (crustCard || addonsCard) && (
           <div className="pz-custom-grid" aria-label="Pizza customizations">
-            {activeCollection.crusts && (
-              <section
-                className="hc-mp-cat-card pz-custom-card"
-                aria-labelledby="crust-heading"
-              >
-                <h2 id="crust-heading" className="pz-custom-heading">
-                  Choose Your Crust
-                </h2>
-                <ul className="pz-custom-list">
-                  {activeCollection.crusts.map((crust) => (
-                    <li key={crust.name} className="pz-custom-row">
-                      <span>{crust.name}</span>
-                      <b>
-                        {crust.addonPrice
-                          ? `+${currency}${crust.addonPrice}`
-                          : crust.note ?? 'Included'}
-                      </b>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {activeCollection.addons && (
-              <section
-                className="hc-mp-cat-card pz-custom-card"
-                aria-labelledby="addons-heading"
-              >
-                <h2 id="addons-heading" className="pz-custom-heading">
-                  Make It Yours
-                </h2>
-                <ul className="pz-custom-list">
-                  {activeCollection.addons.map((addon) => (
-                    <li key={addon.name} className="pz-custom-row">
-                      <span>{addon.name}</span>
-                      <b>
-                        {currency}
-                        {addon.price}
-                      </b>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {crustCard}
+            {addonsCard}
           </div>
         )}
 

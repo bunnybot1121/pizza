@@ -102,35 +102,35 @@ export function StoryShowcase({ asPageHero = false }: StoryShowcaseProps) {
       }
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: root, start: 'top 68%', once: true },
+        scrollTrigger: { trigger: root, start: 'top 94%', once: true },
         defaults: { ease: 'power3.out' },
       });
 
-      tl.from('.hc-st-mask > i', { yPercent: 108, duration: 0.9, stagger: 0.1 });
+      tl.from('.hc-st-mask > i', { yPercent: 108, duration: 0.6, stagger: 0.08 });
       if (scribble) {
-        tl.to(scribble, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.25);
+        tl.to(scribble, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 0.12);
       }
-      tl.from('.hc-st-tab', { y: 16, opacity: 0, duration: 0.6, stagger: 0.07 }, 0.3)
-        .from('.hc-st-panel > *', { y: 20, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.45)
-        .from('.hc-st-stat', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.65)
+      tl.from('.hc-st-tab', { y: 14, opacity: 0, duration: 0.4, stagger: 0.05, clearProps: 'transform,opacity' }, 0.12)
+        .from('.hc-st-panel > *', { y: 14, opacity: 0, duration: 0.45, stagger: 0.05, clearProps: 'transform,opacity' }, 0.18)
+        .from('.hc-st-stat', { y: 12, opacity: 0, duration: 0.4, stagger: 0.05, clearProps: 'transform,opacity' }, 0.24)
         .from(
           '.hc-st-arch',
-          { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, clearProps: 'clipPath' },
-          0.12
+          { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.85, clearProps: 'clipPath' },
+          0.08
         )
-        .from('.hc-st-arch-line', { opacity: 0, x: -16, y: -16, duration: 0.9 }, 0.38)
-        .to('.hc-st-sticker', { scale: 1, duration: 0.8, ease: 'back.out(2.2)' }, 0.85)
-        .add(() => animateSticker(0), 0.95)
-        .from('.hc-st-count', { scale: 0, rotation: -20, duration: 0.6, ease: 'back.out(2.4)' }, 1.05);
+        .from('.hc-st-arch-line', { opacity: 0, x: -12, y: -12, duration: 0.6, clearProps: 'transform,opacity' }, 0.2)
+        .to('.hc-st-sticker', { scale: 1, duration: 0.65, ease: 'back.out(2)' }, 0.35)
+        .add(() => animateSticker(0), 0.4)
+        .from('.hc-st-count', { scale: 0, rotation: -20, duration: 0.45, ease: 'back.out(2)' }, 0.45);
 
       cafeConfig.story.stats.forEach((stat, idx) => {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: stat.value,
-          duration: 1.4,
+          duration: 1.0,
           ease: 'power2.out',
-          delay: 0.35,
-          scrollTrigger: { trigger: root, start: 'top 68%', once: true },
+          delay: 0.15,
+          scrollTrigger: { trigger: root, start: 'top 94%', once: true },
           onUpdate: () => {
             setStatValues((prev) => {
               const next = [...prev];

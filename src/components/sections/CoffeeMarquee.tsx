@@ -178,15 +178,15 @@ export function CoffeeMarquee() {
 
       gsap
         .timeline({
-          scrollTrigger: { trigger: sec, start: 'top 76%', once: true },
+          scrollTrigger: { trigger: sec, start: 'top 94%', once: true },
           defaults: { ease: 'power3.out' },
         })
-        .from('.hc-cm-head h2 i', { yPercent: 108, duration: 1, stagger: 0.12 })
-        .from('.hc-cm-sub', { y: 20, opacity: 0, duration: 0.8 }, 0.3)
+        .from('.hc-cm-head h2 i', { yPercent: 108, duration: 0.6, stagger: 0.08 })
+        .from('.hc-cm-sub', { y: 14, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, 0.1)
         .from(
           '.hc-cm-set:first-child .hc-cm-card',
-          { y: 80, opacity: 0, duration: 0.95, stagger: 0.08, clearProps: 'transform,opacity' },
-          0.38
+          { y: 36, opacity: 0, duration: 0.55, stagger: 0.05, clearProps: 'transform,opacity' },
+          0.14
         );
     }, sec);
 
