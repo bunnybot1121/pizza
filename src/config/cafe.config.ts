@@ -522,18 +522,25 @@ export const cafeConfig: CafeBrandConfig = {
   menu: {
     currencySymbol: '₹',
     orderCtaLabel: 'Order on Swiggy',
-    orderCtaSub: 'Kharghar delivery (platform prices differ)',
+    orderCtaSub: 'Kharghar delivery (Swiggy rates apply)',
     collections: [
       {
         id: 'pizzana-menu',
         label: 'Pizzana Menu',
         headline: 'Pizza. Pasta. Love.',
         subcopy:
-          'Fresh dough, signature sauces & loaded goodness across Veg & Non-Veg pizzas, pastas, appetizers, sandwiches, salads, refreshers & desserts.',
+          'Dine-in prices shown in ₹ (INR) across 8 sections — fresh-dough pizzas in 8", 10", and 12", pastas, appetizers, crust sandwiches, salads, refreshers & desserts.',
         deliveryNote: {
-          heading: 'Dine-In vs. Swiggy Delivery Pricing',
+          heading: 'Dine-In vs. Swiggy Delivery Rates',
           summary:
-            'Card rates below follow the Pizzana dine-in menu (S 8", M 10", L 12"). Online delivery on Swiggy carries different rates (e.g., Plain Cheese S ₹270 · M ₹421 · L ₹641; Solo Non-Veg S ₹348 · M ₹652 · L ₹928; Chicken Tikka S ₹506; Peppy Paneer Sandwich ~₹353; Chicken Tikka Salad ~₹505).',
+            'Menu prices above are our Kharghar Sector 7 dine-in card rates. Online delivery on Swiggy carries different platform pricing:',
+          items: [
+            { label: 'Plain Cheese Pizza (Swiggy)', prices: 'S ₹270 · M ₹421 · L ₹641' },
+            { label: 'Solo Non-Veg — BBQ / Tikka / Spicy (Swiggy)', prices: 'S ₹348 · M ₹652 · L ₹928' },
+            { label: 'Chicken Tikka Pizza (Swiggy Small)', prices: '₹506' },
+            { label: 'Peppy Paneer Crust Sandwich (Swiggy)', prices: '~₹353' },
+            { label: 'Chicken Tikka Salad (Swiggy)', prices: '~₹505' },
+          ],
         },
         crusts: [
           { name: 'Classic (Regular)', note: 'Standard' },
@@ -547,19 +554,14 @@ export const cafeConfig: CafeBrandConfig = {
           { name: 'Double Chicken', price: 89 },
         ],
         footnote:
-          'All listed item rates are in ₹ (INR) from the Pizzana dine-in menu card. Pizzas are offered in S (8"), M (10"), and L (12"); Pasta is prepared in Penne, Fusilli, or Spaghetti. Delivery platform rates on Swiggy differ.',
+          'All main menu prices above reflect Pizzana dine-in card pricing (₹). Swiggy delivery rates apply separately when ordering via Swiggy.',
         categories: [
           {
             id: 'veg-pizzas',
             title: 'Veg Pizzas',
-            subtitle: 'S (8") · M (10") · L (12") · Dine-in',
+            subtitle: 'Hand-stretched · S (8"), M (10") & L (12")',
             icon: 'pizza-veg',
             badgeImage: '/images/pizzana_plain_cheese.webp',
-            spotlight: {
-              title: 'Swiggy Delivery Comparison',
-              description:
-                'Plain Cheese on Swiggy delivery: Small ₹270 · Medium ₹421 · Large ₹641.',
-            },
             items: [
               {
                 name: 'Classic Cheese',
@@ -691,14 +693,9 @@ export const cafeConfig: CafeBrandConfig = {
           {
             id: 'nonveg-pizzas',
             title: 'Non-Veg Pizzas',
-            subtitle: 'S (8") · M (10") · L (12") · Dine-in',
+            subtitle: 'Chicken specials · S (8"), M (10") & L (12")',
             icon: 'pizza-nonveg',
             badgeImage: '/images/pizzana_bbq_chicken.webp',
-            spotlight: {
-              title: 'Swiggy Delivery Comparison',
-              description:
-                'Swiggy Solo Chicken (BBQ / Tikka / Spicy): Small ₹348 · Medium ₹652 · Large ₹928; Chicken Tikka Small ₹506.',
-            },
             items: [
               {
                 name: 'Chicken Tikka',
@@ -793,7 +790,7 @@ export const cafeConfig: CafeBrandConfig = {
           {
             id: 'pasta',
             title: 'Pasta',
-            subtitle: 'Penne / Fusilli / Spaghetti · Veg or Non-Veg',
+            subtitle: 'Penne · Fusilli · Spaghetti',
             icon: 'pasta',
             badgeImage: '/images/gen_pasta_bowl.webp',
             items: [
@@ -847,9 +844,9 @@ export const cafeConfig: CafeBrandConfig = {
           {
             id: 'appetizers',
             title: 'Appetizers',
-            subtitle: 'Garlic Breads & Loaded Fries · Dine-in',
+            subtitle: 'Garlic breads & loaded fries',
             icon: 'appetizer',
-            badgeImage: '/images/pizzana_crust_bites.webp',
+            badgeImage: '/images/gen_garlic_bread_fries.webp',
             items: [
               {
                 name: 'Garlic Bread Sticks',
@@ -892,13 +889,9 @@ export const cafeConfig: CafeBrandConfig = {
           {
             id: 'crust-sandwiches',
             title: 'Sandwiches (Pizza Crust)',
-            subtitle: 'Folded inside baked pizza dough · Dine-in',
+            subtitle: 'Folded inside baked pizza dough',
             icon: 'sandwich',
             badgeImage: '/images/gen_paneer_sandwich.webp',
-            spotlight: {
-              title: 'Swiggy Delivery Comparison',
-              description: 'Peppy Paneer pizza-crust sandwich lists around ~₹353 on Swiggy.',
-            },
             items: [
               {
                 name: 'Veg Pizza Sandwich',
@@ -938,36 +931,9 @@ export const cafeConfig: CafeBrandConfig = {
             ],
           },
           {
-            id: 'salads',
-            title: 'Salads',
-            subtitle: 'Crisp Veg & Chicken Bowls · Dine-in',
-            icon: 'salad',
-            badgeImage: '/images/pizzana_chicken_tikka_board.webp',
-            spotlight: {
-              title: 'Swiggy Delivery Comparison',
-              description: 'Chicken Tikka Salad lists around ~₹505 on Swiggy delivery.',
-            },
-            items: [
-              {
-                name: 'Garden Fresh Salad',
-                price: 219,
-                priceNote: 'Dine-in',
-                dietary: 'veg',
-                description: 'Fresh seasonal greens, bell peppers, corn, olives & dressing.',
-              },
-              {
-                name: 'Chicken Tikka Salad',
-                price: 299,
-                priceNote: 'Dine-in',
-                dietary: 'non-veg',
-                description: 'Charred chicken tikka served over crisp veggies and house dressing.',
-              },
-            ],
-          },
-          {
             id: 'refreshers',
             title: 'Refreshers',
-            subtitle: 'Chilled Sodas & Mojitos · Dine-in',
+            subtitle: 'Chilled sodas & mojitos',
             icon: 'refresher',
             badgeImage: '/images/gen_mint_mojito.webp',
             items: [
@@ -998,9 +964,32 @@ export const cafeConfig: CafeBrandConfig = {
             ],
           },
           {
+            id: 'salads',
+            title: 'Salads',
+            subtitle: 'Crisp veg & chicken bowls',
+            icon: 'salad',
+            badgeImage: '/images/gen_salad_bowl.webp',
+            items: [
+              {
+                name: 'Garden Fresh Salad',
+                price: 219,
+                priceNote: 'Dine-in',
+                dietary: 'veg',
+                description: 'Fresh seasonal greens, bell peppers, corn, olives & dressing.',
+              },
+              {
+                name: 'Chicken Tikka Salad',
+                price: 299,
+                priceNote: 'Dine-in',
+                dietary: 'non-veg',
+                description: 'Charred chicken tikka served over crisp veggies and house dressing.',
+              },
+            ],
+          },
+          {
             id: 'desserts',
             title: 'Desserts',
-            subtitle: 'Sweet Oven Finishes · Dine-in',
+            subtitle: 'Warm lava cake & chocolate mousse',
             icon: 'dessert',
             badgeImage: '/images/gen_lava_dessert.webp',
             items: [

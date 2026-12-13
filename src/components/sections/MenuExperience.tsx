@@ -11,26 +11,101 @@ import {
   ExternalLink,
   Flame,
   Info,
-  QrCode,
   Search,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react';
 import { cafeConfig } from '@/config/cafe.config';
+import type { MenuItem } from '@/config/types';
 import { MenuCategoryBadgeIcon } from '@/components/brand/PizzaDoodles';
-import { QrMenuModal } from '@/components/ui/QrMenuModal';
 import './MenuExperience.css';
+
+function getSharedMatrixColumns(items: MenuItem[]): string[] {
+  if (items.length === 0) return [];
+  const firstVariants = items[0].variants;
+  if (!firstVariants || firstVariants.length < 2) return [];
+  const labels = firstVariants.map((v) => v.label);
+  const allMatch = items.every(
+    (item) =>
+      item.variants &&
+      item.variants.length === labels.length &&
+      item.variants.every((v, idx) => v.label === labels[idx]),
+  );
+  return allMatch ? labels : [];
+}
+
+function ItemDietaryMark({
+  dietary,
+  dietFilter,
+}: {
+  dietary: MenuItem['dietary'];
+  dietFilter: 'all' | 'veg' | 'non-veg';
+}) {
+  const effectiveDiet =
+    dietary === 'both' && dietFilter !== 'all' ? dietFilter : dietary;
+
+  if (effectiveDiet === 'both') {
+    return (
+      <span className="pz-diet-pair" aria-label="Available in Veg or Non-Veg">
+        <span className="pz-diet-mark pz-diet-mark--veg" aria-hidden="true" />
+        <span className="pz-diet-mark pz-diet-mark--non-veg" aria-hidden="true" />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`pz-diet-mark pz-diet-mark--${effectiveDiet}`}
+      title={effectiveDiet === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+      aria-label={effectiveDiet === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+    />
+  );
+}
+
+function ItemBadge({
+  badge,
+  featured,
+}: {
+  badge?: MenuItem['badge'];
+  featured?: boolean;
+}) {
+  if (badge === 'spicy') {
+    return (
+      <span className="pz-item-badge is-spicy">
+        <Flame size={11} aria-hidden="true" />
+        <span>Spicy</span>
+      </span>
+    );
+  }
+  if (badge === 'chef') {
+    return (
+      <span className="pz-item-badge is-chef">
+        <ChefHat size={11} aria-hidden="true" />
+        <span>Chef&rsquo;s Pick</span>
+      </span>
+    );
+  }
+  if (badge === 'special' || featured) {
+    return (
+      <span className="pz-featured-pill">
+        {badge === 'special' && <Star size={11} aria-hidden="true" />}
+        <span>{badge === 'special' ? 'House Special' : 'Popular Pick'}</span>
+      </span>
+    );
+  }
+  return null;
+}
 
 export function MenuExperience() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const catsScrollRef = useRef<HTMLDivElement | null>(null);
-  const [collectionId] = useState(cafeConfig.menu.collections[0]?.id ?? 'pizzana-menu');
+  const [collectionId] = useState(
+    cafeConfig.menu.collections[0]?.id ?? 'pizzana-menu',
+  );
   const [dietFilter, setDietFilter] = useState<'all' | 'veg' | 'non-veg'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCatId, setActiveCatId] = useState('');
-  const [qrOpen, setQrOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -38,7 +113,7 @@ export function MenuExperience() {
     () =>
       cafeConfig.menu.collections.find((c) => c.id === collectionId) ??
       cafeConfig.menu.collections[0],
-    [collectionId]
+    [collectionId],
   );
 
   const filteredCategories = useMemo(() => {
@@ -84,7 +159,9 @@ export function MenuExperience() {
   }, []);
 
   useEffect(() => {
-    setActiveCatId(filteredCategories[0]?.id ?? activeCollection.categories[0]?.id ?? '');
+    setActiveCatId(
+      filteredCategories[0]?.id ?? activeCollection.categories[0]?.id ?? '',
+    );
     requestAnimationFrame(updateCatScrollIndicators);
   }, [activeCollection, filteredCategories, updateCatScrollIndicators]);
 
@@ -95,7 +172,10 @@ export function MenuExperience() {
 
     const syncBarHeight = () => {
       if (root && bar) {
-        root.style.setProperty('--mp-bar-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+        root.style.setProperty(
+          '--mp-bar-h',
+          `${Math.round(bar.getBoundingClientRect().height)}px`,
+        );
       }
       updateCatScrollIndicators();
     };
@@ -135,11 +215,16 @@ export function MenuExperience() {
 
   const jumpToCategory = (id: string) => {
     setActiveCatId(id);
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     const scroller = catsScrollRef.current;
-    const pill = scroller?.querySelector<HTMLElement>(`[data-cat-pill="${id}"]`);
+    const pill = scroller?.querySelector<HTMLElement>(
+      `[data-cat-pill="${id}"]`,
+    );
     if (scroller && pill) {
-      const nextLeft = pill.offsetLeft - scroller.clientWidth / 2 + pill.offsetWidth / 2;
+      const nextLeft =
+        pill.offsetLeft - scroller.clientWidth / 2 + pill.offsetWidth / 2;
       scroller.scrollTo({
         left: Math.max(0, nextLeft),
         behavior: prefersReduced ? 'auto' : 'smooth',
@@ -172,8 +257,6 @@ export function MenuExperience() {
 
   return (
     <div ref={rootRef} className="hc-mp">
-      {/* On laptop (>= 769px), filter bar & category row compress and stick cleanly.
-          On phone (<= 768px), filter/search/QR stay easy to find at top and scroll away so food isn't squeezed. */}
       <div ref={barRef} className="hc-mp-bar">
         <div className="hc-mp-bar-inner">
           <div className="hc-mp-toggle" role="group" aria-label="Dietary filter">
@@ -216,7 +299,7 @@ export function MenuExperience() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search pizzas, pasta, paneer, sides..."
+                placeholder="Search pizzas, pasta, sides..."
                 className="hc-mp-search"
               />
               {searchQuery && (
@@ -230,15 +313,6 @@ export function MenuExperience() {
                 </button>
               )}
             </div>
-
-            <button
-              type="button"
-              className="hc-mp-qr-btn"
-              onClick={() => setQrOpen(true)}
-            >
-              <QrCode size={16} aria-hidden="true" />
-              <span>Menu QR</span>
-            </button>
           </div>
         </div>
       </div>
@@ -295,7 +369,8 @@ export function MenuExperience() {
 
         {isSearching ? (
           <p className="pz-mp-search-status" role="status">
-            Showing results for &ldquo;{searchQuery.trim()}&rdquo; across {filteredCategories.length}{' '}
+            Showing results for &ldquo;{searchQuery.trim()}&rdquo; across{' '}
+            {filteredCategories.length}{' '}
             {filteredCategories.length === 1 ? 'section' : 'sections'}
           </p>
         ) : (
@@ -330,136 +405,149 @@ export function MenuExperience() {
           </div>
         ) : (
           <div className="hc-mp-grid">
-            {filteredCategories.map((cat) => (
-              <section
-                key={cat.id}
-                id={`cat-${cat.id}`}
-                className="hc-mp-cat-card"
-                aria-labelledby={`cat-head-${cat.id}`}
-              >
-                <div className="hc-mp-cat-top">
-                  <div className="hc-mp-cat-icon-wrap">
-                    <MenuCategoryBadgeIcon icon={cat.icon} />
-                  </div>
-                  <div className="hc-mp-cat-title-group">
-                    <h2 id={`cat-head-${cat.id}`}>{cat.title}</h2>
-                    {cat.subtitle && (
-                      <span className="hc-mp-cat-addon">{cat.subtitle}</span>
+            {filteredCategories.map((cat) => {
+              const columnLabels = getSharedMatrixColumns(cat.items);
+              const isMatrix = columnLabels.length >= 2;
+              const colsStyle = isMatrix
+                ? ({ '--matrix-cols': columnLabels.length } as React.CSSProperties)
+                : undefined;
+
+              return (
+                <section
+                  key={cat.id}
+                  id={`cat-${cat.id}`}
+                  className="hc-mp-cat-card"
+                  aria-labelledby={`cat-head-${cat.id}`}
+                >
+                  <div className="hc-mp-cat-top">
+                    <div className="pz-cat-head-meta">
+                      <div className="hc-mp-cat-icon-wrap">
+                        <MenuCategoryBadgeIcon icon={cat.icon} />
+                      </div>
+                      <div className="hc-mp-cat-title-group">
+                        <h2 id={`cat-head-${cat.id}`}>{cat.title}</h2>
+                        {cat.subtitle && (
+                          <span className="hc-mp-cat-addon">{cat.subtitle}</span>
+                        )}
+                      </div>
+                    </div>
+                    {cat.badgeImage && (
+                      <div className="hc-mp-cat-thumb">
+                        <img
+                          src={cat.badgeImage}
+                          alt={`${cat.title} showcase at Pizzana`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
                     )}
                   </div>
-                  {cat.badgeImage && (
-                    <div className="hc-mp-cat-thumb">
-                      <img
-                        src={cat.badgeImage}
-                        alt={`${cat.title} showcase at Pizzana`}
-                        loading="lazy"
-                        decoding="async"
-                      />
+
+                  {isMatrix && (
+                    <div className="pz-matrix-head" style={colsStyle} aria-hidden="true">
+                      <span>Dish</span>
+                      {columnLabels.map((label) => (
+                        <span key={label} className="pz-matrix-col-title">
+                          {label}
+                        </span>
+                      ))}
                     </div>
                   )}
-                </div>
 
-                {!isSearching && cat.spotlight && (
-                  <div className="hc-mp-spotlight">
-                    <Sparkles size={16} aria-hidden="true" />
-                    <div>
-                      <strong>{cat.spotlight.title}: </strong>
-                      <span>{cat.spotlight.description}</span>
-                    </div>
-                  </div>
-                )}
+                  <ul className="hc-mp-items">
+                    {cat.items.map((item) => {
+                      const singlePrice =
+                        item.variants && item.variants.length === 1
+                          ? item.variants[0].price
+                          : item.price;
 
-                <ul className="hc-mp-items">
-                  {cat.items.map((item) => {
-                    const hasVariants = Boolean(item.variants && item.variants.length > 0);
-                    const effectiveDiet =
-                      item.dietary === 'both' && dietFilter !== 'all'
-                        ? dietFilter
-                        : item.dietary;
-                    return (
-                      <li key={item.name} className="hc-mp-item">
-                        <div className="hc-mp-item-row">
-                          {effectiveDiet === 'both' ? (
-                            <span className="pz-diet-pair" aria-label="Available in Veg or Non-Veg">
-                              <span className="pz-diet-mark pz-diet-mark--veg" aria-hidden="true" />
-                              <span className="pz-diet-mark pz-diet-mark--non-veg" aria-hidden="true" />
-                            </span>
-                          ) : (
-                            <span
-                              className={`pz-diet-mark pz-diet-mark--${effectiveDiet}`}
-                              title={effectiveDiet === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
-                              aria-label={effectiveDiet === 'veg' ? 'Vegetarian' : 'Non-Vegetarian'}
+                      if (isMatrix && item.variants) {
+                        return (
+                          <li
+                            key={item.name}
+                            className="hc-mp-item is-matrix"
+                            style={colsStyle}
+                          >
+                            <div className="pz-matrix-info">
+                              <div className="pz-item-title-line">
+                                <ItemDietaryMark
+                                  dietary={item.dietary}
+                                  dietFilter={dietFilter}
+                                />
+                                <span className="hc-mp-item-name">
+                                  {item.name}
+                                  <ItemBadge
+                                    badge={item.badge}
+                                    featured={item.featured}
+                                  />
+                                </span>
+                              </div>
+                              {item.description && (
+                                <p className="hc-mp-item-desc">{item.description}</p>
+                              )}
+                            </div>
+
+                            <div
+                              className="pz-matrix-cells"
+                              aria-label={`Prices for ${item.name}`}
+                            >
+                              {item.variants.map((v) => (
+                                <div key={v.label} className="pz-matrix-cell">
+                                  <span className="pz-cell-label">{v.label}</span>
+                                  <span className="pz-cell-price">
+                                    {currency}
+                                    {v.price}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </li>
+                        );
+                      }
+
+                      return (
+                        <li key={item.name} className="hc-mp-item">
+                          <div className="hc-mp-item-row">
+                            <ItemDietaryMark
+                              dietary={item.dietary}
+                              dietFilter={dietFilter}
                             />
-                          )}
-                          <span className="hc-mp-item-name">
-                            {item.name}
-                            {item.badge === 'spicy' && (
-                              <span className="pz-item-badge is-spicy">
-                                <Flame size={12} aria-hidden="true" />
-                                <span>Spicy</span>
-                              </span>
-                            )}
-                            {item.badge === 'chef' && (
-                              <span className="pz-item-badge is-chef">
-                                <ChefHat size={12} aria-hidden="true" />
-                                <span>Chef&rsquo;s Pick</span>
-                              </span>
-                            )}
-                            {(item.badge === 'special' || (item.featured && !item.badge)) && (
-                              <span className="pz-featured-pill">
-                                {item.badge === 'special' && <Star size={11} aria-hidden="true" />}
-                                <span>{item.badge === 'special' ? 'House Special' : 'Popular Pick'}</span>
-                              </span>
-                            )}
-                          </span>
-                          <span className="hc-mp-leader" aria-hidden="true" />
-                          {hasVariants ? (
-                            <span className="hc-mp-delivery-tag">
-                              {item.priceNote ?? 'Dine-in menu'}
+                            <span className="hc-mp-item-name">
+                              {item.name}
+                              <ItemBadge
+                                badge={item.badge}
+                                featured={item.featured}
+                              />
                             </span>
-                          ) : item.price !== null ? (
                             <span className="hc-mp-item-price">
-                              {currency}
-                              {item.price}{' '}
-                              <small className="pz-price-src">
-                                · {item.priceNote ?? 'Dine-in'}
-                              </small>
+                              {singlePrice !== null
+                                ? `${currency}${singlePrice}`
+                                : item.priceNote ?? 'Check in-store'}
                             </span>
-                          ) : (
-                            <span className="hc-mp-item-price is-instore">
-                              {item.priceNote ?? 'Check in-store'}
-                            </span>
-                          )}
-                        </div>
-
-                        {hasVariants && item.variants && (
-                          <div className="pz-variant-row" aria-label={`Options and prices for ${item.name}`}>
-                            {item.variants.map((v) => (
-                              <span key={v.label} className="pz-variant-chip">
-                                {v.label}: {currency}
-                                {v.price}
-                              </span>
-                            ))}
                           </div>
-                        )}
-
-                        {item.description && (
-                          <p className="hc-mp-item-desc">{item.description}</p>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
+                          {item.description && (
+                            <p className="hc-mp-item-desc">{item.description}</p>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
           </div>
         )}
 
         {!isSearching && (activeCollection.crusts || activeCollection.addons) && (
           <div className="pz-custom-grid" aria-label="Pizza customizations">
             {activeCollection.crusts && (
-              <section className="hc-mp-cat-card pz-custom-card" aria-labelledby="crust-heading">
-                <h2 id="crust-heading" className="pz-custom-heading">Choose Your Crust</h2>
+              <section
+                className="hc-mp-cat-card pz-custom-card"
+                aria-labelledby="crust-heading"
+              >
+                <h2 id="crust-heading" className="pz-custom-heading">
+                  Choose Your Crust
+                </h2>
                 <ul className="pz-custom-list">
                   {activeCollection.crusts.map((crust) => (
                     <li key={crust.name} className="pz-custom-row">
@@ -476,8 +564,13 @@ export function MenuExperience() {
             )}
 
             {activeCollection.addons && (
-              <section className="hc-mp-cat-card pz-custom-card" aria-labelledby="addons-heading">
-                <h2 id="addons-heading" className="pz-custom-heading">Make It Yours</h2>
+              <section
+                className="hc-mp-cat-card pz-custom-card"
+                aria-labelledby="addons-heading"
+              >
+                <h2 id="addons-heading" className="pz-custom-heading">
+                  Make It Yours
+                </h2>
                 <ul className="pz-custom-list">
                   {activeCollection.addons.map((addon) => (
                     <li key={addon.name} className="pz-custom-row">
@@ -495,13 +588,23 @@ export function MenuExperience() {
         )}
 
         {activeCollection.deliveryNote && (
-          <div className="pz-delivery-callout" role="note">
-            <Info size={16} aria-hidden="true" />
-            <div>
-              <strong>{activeCollection.deliveryNote.heading}: </strong>
-              <span>{activeCollection.deliveryNote.summary}</span>
+          <section className="hc-mp-cat-card pz-delivery-callout" aria-labelledby="delivery-rates-head">
+            <div className="pz-delivery-head">
+              <Info size={16} aria-hidden="true" />
+              <h2 id="delivery-rates-head">{activeCollection.deliveryNote.heading}</h2>
             </div>
-          </div>
+            <p className="pz-delivery-summary">{activeCollection.deliveryNote.summary}</p>
+            {activeCollection.deliveryNote.items && (
+              <ul className="pz-custom-list pz-delivery-list">
+                {activeCollection.deliveryNote.items.map((row) => (
+                  <li key={row.label} className="pz-custom-row">
+                    <span>{row.label}</span>
+                    <b>{row.prices}</b>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )}
 
         <p className="hc-mp-footnote">{activeCollection.footnote}</p>
@@ -524,8 +627,6 @@ export function MenuExperience() {
           </a>
         </div>
       </div>
-
-      <QrMenuModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
     </div>
   );
 }

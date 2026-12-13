@@ -139,6 +139,7 @@ export interface MenuCollection {
   deliveryNote?: {
     heading: string;
     summary: string;
+    items?: { label: string; prices: string }[];
   };
   categories: MenuCategory[];
   footnote: string;
