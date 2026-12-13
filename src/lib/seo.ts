@@ -72,7 +72,7 @@ export function buildCafeJsonLd() {
     servesCuisine: ['Italian', 'Pizza', 'Pasta'],
     priceRange: '₹600 for two',
     hasMenu: `${cafeConfig.siteUrl}/menu`,
-    hasMap: cafeConfig.location.googleMapsUrl,
+    hasMap: cafeConfig.reviews.googleMapsReviewUrl,
     acceptsReservations: 'True',
     sameAs: [cafeConfig.location.swiggyUrl, cafeConfig.reviews.districtListingUrl],
     geo: {

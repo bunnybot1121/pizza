@@ -17,7 +17,7 @@
 | `telephone` | `074000 66464` | Matches visible `tel:` CTAs & footer |
 | `address` (`PostalAddress`) | `Shop No. 19, Swarna Society`, `Sector 7, Kharghar`, `Maharashtra`, `410210`, `IN` | Matches Visit Us & footer copy |
 | `geo` (`GeoCoordinates`) | `latitude: 19.0354913`, `longitude: 73.0634099` | Exact supplied coordinates |
-| `hasMap` | `https://www.google.com/maps?cid=13135426028172500403` | Updated to verified Google Maps CID |
+| `hasMap` | `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12` | Points directly to Pizzana's verified Google Maps Place listing (`cid=13135426028172500403`) |
 | `servesCuisine` | `["Italian", "Pizza", "Pasta"]` | Reflects pizza & pasta categories |
 | `hasMenu` | `https://pizzanaa.vercel.app/menu` | Matches menu canonical URL |
 | `priceRange` | `₹600 for two` | Verified baseline config value |

@@ -14,7 +14,7 @@ External off-page metrics (`3%` external factors, `1` referring domain per Seobi
 - **Telephone:** `074000 66464` (`+91 74000 66464`)
 - **Primary Website:** `https://pizzanaa.vercel.app/` (or future custom domain once migrated)
 - **Menu URL:** `https://pizzanaa.vercel.app/menu`
-- **Google Maps Listing:** `https://www.google.com/maps?cid=13135426028172500403`
+- **Google Maps Listing:** `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12` (`cid=13135426028172500403`)
 
 ---
 

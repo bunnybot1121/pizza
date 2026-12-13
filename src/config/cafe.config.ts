@@ -1,5 +1,11 @@
 import type { CafeBrandConfig } from './types';
 
+const GOOGLE_MAPS_DIRECTIONS_URL =
+  'https://www.google.com/maps/dir/?api=1&destination=19.0354913%2C73.0634099';
+
+const GOOGLE_MAPS_PLACE_URL =
+  'https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12';
+
 /**
  * Centralized Business Configuration for PIZZANA (Sector 7, Kharghar, Navi Mumbai).
  * Verified against live Google Maps, District Dining, and Swiggy public listings.
@@ -51,7 +57,7 @@ export const cafeConfig: CafeBrandConfig = {
     primaryBtn: { label: 'Explore Menu', href: '/menu' },
     secondaryBtn: {
       label: 'Get Directions',
-      href: 'https://www.google.com/maps?cid=13135426028172500403',
+      href: GOOGLE_MAPS_DIRECTIONS_URL,
       external: true,
     },
     stickerLabel: 'Listed Rating',
@@ -446,8 +452,7 @@ export const cafeConfig: CafeBrandConfig = {
       'Browse Pizzana’s live listings on Google Maps, District by Zomato, and Swiggy for directions, table bookings, and delivery in Sector 7.',
     verificationNote: 'Live external listings · Sector 7, Kharghar',
     googleRatingDisplay: '4.4★ on Google Maps',
-    googleMapsReviewUrl:
-      'https://www.google.com/maps?cid=13135426028172500403',
+    googleMapsReviewUrl: GOOGLE_MAPS_PLACE_URL,
     districtListingUrl:
       'https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai',
     highlights: [
@@ -490,8 +495,7 @@ export const cafeConfig: CafeBrandConfig = {
     phoneDisplay: '074000 66464',
     phoneHref: 'tel:+917400066464',
     alternatePhoneDisplay: '+91 84240 11794 (District listing)',
-    googleMapsUrl:
-      'https://www.google.com/maps?cid=13135426028172500403',
+    googleMapsUrl: GOOGLE_MAPS_DIRECTIONS_URL,
     googleMapsEmbedUrl:
       'https://www.google.com/maps?q=19.0354913,73.0634099&hl=en&z=17&output=embed',
     swiggyUrl: 'https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874',
@@ -1056,7 +1060,7 @@ export const cafeConfig: CafeBrandConfig = {
     verifiedChannels: [
       {
         name: 'Google Maps Directions',
-        href: 'https://www.google.com/maps?cid=13135426028172500403',
+        href: GOOGLE_MAPS_DIRECTIONS_URL,
         kind: 'maps',
       },
       {

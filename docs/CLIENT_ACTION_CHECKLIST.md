@@ -9,7 +9,7 @@ Technical, structural, metadata, image, and Schema.org fixes are complete in the
 - [ ] **Friday Opening/Closing Hours:** Website currently displays `Mon – Sun: 1:00 pm – 11:45 pm` (and notes potential variance on Fridays, e.g., `11:00 pm`). Confirm exact Friday hours so [`src/config/cafe.config.ts`](file:///c:/Users/Sachin/pizzaan/src/config/cafe.config.ts) can remove ambiguity.
 - [ ] **Menu & Pricing Sign-Off:** Confirm all `39` dishes (`Veg Pizzas`, `Non-Veg Pizzas`, `Pasta`, `Appetizers`, `Sandwiches`, `Refreshers`, `Salads`, `Desserts`), `₹` dine-in rates vs. Swiggy rate note, and `Classic (Regular)` / `Thin & Crispy` / `Cheese Burst (+₹89)` / `Whole Wheat (+₹59)` crust options are current.
 - [ ] **Contact Phone Number:** Confirm `074000 66464` (`+91 74000 66464`) is the active customer hotline on both website and Google Business Profile.
-- [ ] **Direct Google Review Link:** Currently all feedback/review CTAs safely link to `https://www.google.com/maps?cid=13135426028172500403` (`View on Google Maps`). Provide your official Place/Review URL (`https://g.page/r/.../review`) if you want a one-tap review prompt added.
+- [ ] **Direct Google Review Link:** Currently all feedback/review CTAs safely link to Pizzana's verified [Google Maps Place listing](https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12) (`View on Google Maps`). Provide your official direct Review URL (`https://g.page/r/.../review`) if you want a one-tap review prompt added.
 - [ ] **Official Social Handles:** Confirm official Instagram / Facebook URLs so they can be added to `sameAs` in `Restaurant` JSON-LD and Footer social links.
 - [ ] **Custom Branded Domain Decision:** Confirm whether Pizzana will remain on `https://pizzanaa.vercel.app/` or migrate to a custom domain (e.g., `.in` / `.com`). Do not buy DNS before approving deploy strategy.
 
@@ -17,7 +17,7 @@ Technical, structural, metadata, image, and Schema.org fixes are complete in the
 
 ## 2. Google Business Profile (GBP) Verification & Updates
 
-- [ ] Sign into the verified Google Business Profile matching `https://www.google.com/maps?cid=13135426028172500403`.
+- [ ] Sign into the verified Google Business Profile matching `0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3` (`cid=13135426028172500403`).
 - [ ] Set **Website URL** to `https://pizzanaa.vercel.app/` and **Menu URL** to `https://pizzanaa.vercel.app/menu`.
 - [ ] Verify exact Name (`Pizzana`), Category (`Pizza restaurant`), Address (`Shop No. 19, Swarna Society, Sector 7, Kharghar, Navi Mumbai, Maharashtra 410210`), Coordinates (`19.0354913, 73.0634099`), Phone (`074000 66464`), and Opening Hours.
 - [ ] Upload high-resolution photos of your interior dining seating, storefront signage, and signature pizzas/pasta (note: on-site Gallery currently showcases food photography only).

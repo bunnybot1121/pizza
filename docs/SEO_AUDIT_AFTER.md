@@ -2,7 +2,7 @@
 
 **Audited Local Static Build (`out/`):** Compiled from Next.js `15.5.29` static export  
 **Canonical Origin Configured:** `https://pizzanaa.vercel.app` (via `NEXT_PUBLIC_SITE_URL` / `.env.example`)  
-**Google Maps Business Entity:** `https://www.google.com/maps?cid=13135426028172500403` (`19.0354913, 73.0634099`)  
+**Google Maps Business Entity:** [`Pizzana — Google Maps Place`](https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12) (`cid=13135426028172500403`, `19.0354913, 73.0634099`)  
 **Audit Tool:** Full-site crawler (`scratch/seo_crawler.py --mode after`) inspecting raw HTML responses and Playwright headless Chromium DOM across 6 routes and 7 responsive breakpoints (`360px`–`1920px`).
 
 > [!IMPORTANT]
@@ -22,7 +22,7 @@
 | **Missing Image `width`/`height`** | `42` on `/`, `8` on `/menu`, `21` on `/about`, `18` on `/gallery` | **`0` missing dimensions across all 6 routes** (`src/lib/images.ts`) | Fixed |
 | **Image `alt` Classification** | Menu photos used generic `"showcase at Pizzana"`; footer corner stickers relied only on parent `aria-hidden` | Unique menu category dish alts; `aria-hidden="true"` + `alt=""` set directly on every decorative `<img>` | Fixed |
 | **Orphan `/about` Page & Aliases** | `/about` unlinked in header/footer; `/ambience` & `/our-story` duplicated `/gallery` & `/about` metadata | `About Pizzana` linked in footer (`href="/about"`); `/ambience` & `/our-story` emit `noindex, follow` + canonical + unique titles | Fixed |
-| **Google Maps CID Alignment** | Coordinate search pin (`?query=19.0354913,73.0634099`) | Unified `https://www.google.com/maps?cid=13135426028172500403` across UI & JSON-LD `hasMap` | Fixed |
+| **Google Maps Links & `hasMap`** | Coordinate search pin (`?query=19.0354913,73.0634099`) | Verified Google Maps Place URL (`0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3`) for reviews/`hasMap` + live GPS `/maps/dir/?api=1&destination=19.0354913%2C73.0634099` for Directions CTAs (replaces bare `?cid=` redirect which opened a blank map panel) | Fixed |
 | **`sitemap.xml` `lastmod`** | Hardcoded future/fake `2026-12-11T00:00:00.000Z` | Clean 4-URL canonical sitemap with fake `lastmod` removed | Fixed |
 | **Branded Social Share Card** | Raw unbranded pizza photo (`og-cover.webp`) + no share control on `/menu` | Custom `1200×630` branded `og-cover.webp` + native **Share** button on `/menu` | Fixed |
 | **`Restaurant` JSON-LD** | Lacked `@id`, `logo`, verified `image` array | Complete `@id`, `logo`, 4-photo `image` array, CID `hasMap`, `GeoCoordinates`, `PostalAddress`, `OpeningHoursSpecification` | Fixed |
@@ -54,7 +54,7 @@
 - `sitemap.xml` (`200`): Lists `/`, `/menu`, `/about`, `/gallery` cleanly
 - External link HTTP status verification (`BypassSandbox: true`):
   - `https://pizzanaa.vercel.app/` -> `200`
-  - `https://www.google.com/maps?cid=13135426028172500403` -> `200`
+  - `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/...` & `https://www.google.com/maps/dir/?api=1&destination=19.0354913%2C73.0634099` -> `200` (verified live Business Profile & route panel in Chromium)
   - `https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai` -> `200`
   - `https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai/book` -> `200`
   - `https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874` -> `202` (CDN bot challenge on non-browser client)
