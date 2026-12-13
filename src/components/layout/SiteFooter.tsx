@@ -121,23 +121,23 @@ export function SiteFooter() {
       </svg>
 
       <span className="hc-ft-doodle" style={{ left: '6%', top: '24%', opacity: 0.22 }} aria-hidden="true">
-        <img src="/images/brand/sticker-pizza.webp" alt="" width={58} height={58} loading="lazy" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+        <img src="/images/brand/sticker-pizza.webp" alt="" aria-hidden="true" width={58} height={58} loading="lazy" style={{ width: 58, height: 58, objectFit: 'contain' }} />
       </span>
       <span className="hc-ft-doodle" style={{ left: '90%', top: '18%', opacity: 0.22 }} aria-hidden="true">
-        <img src="/images/brand/sticker-oven.webp" alt="" width={56} height={56} loading="lazy" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+        <img src="/images/brand/sticker-oven.webp" alt="" aria-hidden="true" width={56} height={56} loading="lazy" style={{ width: 56, height: 56, objectFit: 'contain' }} />
       </span>
       <span className="hc-ft-doodle" style={{ left: '93%', top: '62%', opacity: 0.22 }} aria-hidden="true">
-        <img src="/images/brand/sticker-salad.webp" alt="" width={58} height={58} loading="lazy" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+        <img src="/images/brand/sticker-salad.webp" alt="" aria-hidden="true" width={58} height={58} loading="lazy" style={{ width: 58, height: 58, objectFit: 'contain' }} />
       </span>
       <span className="hc-ft-doodle" style={{ left: '3%', top: '68%', opacity: 0.22 }} aria-hidden="true">
-        <img src="/images/brand/sticker-dessert.webp" alt="" width={56} height={56} loading="lazy" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+        <img src="/images/brand/sticker-dessert.webp" alt="" aria-hidden="true" width={56} height={56} loading="lazy" style={{ width: 56, height: 56, objectFit: 'contain' }} />
       </span>
 
       <div className="hc-ft-top">
         <h2>
           <span className="hc-ft-mask">
             <i>{cafeConfig.footer.calloutLine1}</i>
-          </span>
+          </span>{' '}
           <span className="hc-ft-mask">
             <i>{cafeConfig.footer.calloutLine2}</i>
           </span>
@@ -145,10 +145,10 @@ export function SiteFooter() {
 
         <div className="hc-ft-cta">
           <PillButton href={cafeConfig.location.googleMapsUrl} external variant="dark-solid" showArrow>
-            Get directions
+            Get Directions to Pizzana
           </PillButton>
           <PillButton href="/menu" variant="dark-ghost">
-            View menu
+            View Pizza &amp; Pasta Menu
           </PillButton>
         </div>
       </div>

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions } from '@/lib/images';
 import { PizzaWheelPlaceholder } from '@/components/brand/PizzaDoodles';
 import { PillButton } from '@/components/ui/PillButton';
 import './HighlightsCarousel.css';
@@ -227,7 +228,7 @@ export function HighlightsCarousel() {
         <h2>
           <span className="hc-mh-mask">
             <i>{cafeConfig.highlights.headingLine1}</i>
-          </span>
+          </span>{' '}
           <span className="hc-mh-mask">
             <i>{cafeConfig.highlights.headingLine2}</i>
           </span>
@@ -319,13 +320,21 @@ export function HighlightsCarousel() {
                   <PizzaWheelPlaceholder />
                 </div>
                 <div className="hc-mh-pic">
-                  <img
-                    className="hc-mh-img"
-                    src={dish.src}
-                    alt={dish.alt}
-                    loading="lazy"
-                    draggable={false}
-                  />
+                  {(() => {
+                    const dims = getImageDimensions(dish.src);
+                    return (
+                      <img
+                        className="hc-mh-img"
+                        src={dish.src}
+                        alt={dish.alt}
+                        width={dims.width}
+                        height={dims.height}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                      />
+                    );
+                  })()}
                 </div>
                 <span className="hc-mh-num">{padIndex(idx)}</span>
               </div>

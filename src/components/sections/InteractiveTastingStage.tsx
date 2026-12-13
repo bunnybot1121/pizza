@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import type { StoryChapter } from '@/config/types';
+import { getImageDimensions } from '@/lib/images';
 import './InteractiveTastingStage.css';
 
 interface InteractiveTastingStageProps {
@@ -131,14 +132,21 @@ export function InteractiveTastingStage({
       }}
     >
       <div className="hc-tstage-fullbleed">
-        <img
-          key={activeChapter.id}
-          src={media.src}
-          alt={media.alt}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
+        {(() => {
+          const dims = getImageDimensions(media.src);
+          return (
+            <img
+              key={activeChapter.id}
+              src={media.src}
+              alt={media.alt}
+              width={dims.width}
+              height={dims.height}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          );
+        })()}
       </div>
     </div>
   );

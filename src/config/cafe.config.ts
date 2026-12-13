@@ -51,7 +51,7 @@ export const cafeConfig: CafeBrandConfig = {
     primaryBtn: { label: 'Explore Menu', href: '/menu' },
     secondaryBtn: {
       label: 'Get Directions',
-      href: 'https://www.google.com/maps/search/?api=1&query=19.0354913%2C73.0634099',
+      href: 'https://www.google.com/maps?cid=13135426028172500403',
       external: true,
     },
     stickerLabel: 'Listed Rating',
@@ -112,7 +112,7 @@ export const cafeConfig: CafeBrandConfig = {
     headingLine2: 'Selections',
     subcopy:
       'Browse across 14 Pizzas, Sides & Table Spreads from Pizzana Kharghar. Dine-in prices shown with Swiggy comparisons.',
-    ctaLabel: 'See full menu',
+    ctaLabel: 'Explore the Pizzana menu',
     dishes: [
       {
         slot: 1,
@@ -447,7 +447,7 @@ export const cafeConfig: CafeBrandConfig = {
     verificationNote: 'Live external listings · Sector 7, Kharghar',
     googleRatingDisplay: '4.4★ on Google Maps',
     googleMapsReviewUrl:
-      'https://www.google.com/maps/search/?api=1&query=19.0354913%2C73.0634099',
+      'https://www.google.com/maps?cid=13135426028172500403',
     districtListingUrl:
       'https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai',
     highlights: [
@@ -491,7 +491,7 @@ export const cafeConfig: CafeBrandConfig = {
     phoneHref: 'tel:+917400066464',
     alternatePhoneDisplay: '+91 84240 11794 (District listing)',
     googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=19.0354913%2C73.0634099',
+      'https://www.google.com/maps?cid=13135426028172500403',
     googleMapsEmbedUrl:
       'https://www.google.com/maps?q=19.0354913,73.0634099&hl=en&z=17&output=embed',
     swiggyUrl: 'https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874',
@@ -1049,14 +1049,14 @@ export const cafeConfig: CafeBrandConfig = {
     exploreLinks: [
       { label: 'Home', href: '/' },
       { label: 'Menu', href: '/menu' },
-      { label: 'About', href: '/#about' },
+      { label: 'About Pizzana', href: '/about' },
       { label: 'Gallery', href: '/gallery' },
       { label: 'Visit Us', href: '/#find-us' },
     ],
     verifiedChannels: [
       {
         name: 'Google Maps Directions',
-        href: 'https://www.google.com/maps/search/?api=1&query=19.0354913%2C73.0634099',
+        href: 'https://www.google.com/maps?cid=13135426028172500403',
         kind: 'maps',
       },
       {

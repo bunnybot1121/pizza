@@ -5,14 +5,27 @@ export function buildPageMetadata(options: {
   title: string;
   description: string;
   path: string;
+  canonicalPath?: string;
+  noindex?: boolean;
 }): Metadata {
-  const url = `${cafeConfig.siteUrl}${options.path === '/' ? '' : options.path}`;
+  const canonicalTarget = options.canonicalPath ?? options.path;
+  const url = `${cafeConfig.siteUrl}${canonicalTarget === '/' ? '' : canonicalTarget}`;
   return {
-    title: options.title,
+    title: {
+      absolute: options.title,
+    },
     description: options.description,
     alternates: {
       canonical: url,
     },
+    ...(options.noindex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     openGraph: {
       type: 'website',
       siteName: cafeConfig.brand.name,
@@ -45,10 +58,18 @@ export function buildCafeJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
+    '@id': `${cafeConfig.siteUrl}/#restaurant`,
     name: cafeConfig.brand.name,
     url: cafeConfig.siteUrl,
+    logo: `${cafeConfig.siteUrl}/images/brand/pizzana-crest.webp`,
+    image: [
+      `${cafeConfig.siteUrl}/images/og-cover.webp`,
+      `${cafeConfig.siteUrl}/images/pizzana_paneer_makhani.webp`,
+      `${cafeConfig.siteUrl}/images/pizzana_hero_paneer_peppers.webp`,
+      `${cafeConfig.siteUrl}/images/gen_pasta_bowl.webp`,
+    ],
     description: cafeConfig.brand.tagline,
-    servesCuisine: ['Italian', 'Pizza'],
+    servesCuisine: ['Italian', 'Pizza', 'Pasta'],
     priceRange: '₹600 for two',
     hasMenu: `${cafeConfig.siteUrl}/menu`,
     hasMap: cafeConfig.location.googleMapsUrl,

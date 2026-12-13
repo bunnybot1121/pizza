@@ -6,16 +6,19 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowLeft,
+  Check,
   ChefHat,
   ChevronRight,
   ExternalLink,
   Flame,
   Info,
   Search,
+  Share2,
   Star,
   X,
 } from 'lucide-react';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions, getMenuCategoryAlt } from '@/lib/images';
 import type { MenuItem } from '@/config/types';
 import { MenuCategoryBadgeIcon } from '@/components/brand/PizzaDoodles';
 import './MenuExperience.css';
@@ -108,6 +111,7 @@ export function MenuExperience() {
   const [activeCatId, setActiveCatId] = useState('');
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
 
   const activeCollection = useMemo(
     () =>
@@ -203,7 +207,7 @@ export function MenuExperience() {
 
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.from('.hc-mp-hero h1 i', {
+      gsap.from('.hc-mp-hero .pz-mp-tagline i', {
         yPercent: 108,
         duration: 0.7,
         ease: 'power3.out',
@@ -364,7 +368,37 @@ export function MenuExperience() {
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
-          <span className="hc-mp-kicker">{cafeConfig.brand.dietaryBadge}</span>
+          <div className="pz-mp-top-actions">
+            <span className="hc-mp-kicker">{cafeConfig.brand.dietaryBadge}</span>
+            <button
+              type="button"
+              className="pz-mp-share-btn"
+              onClick={() => {
+                const shareUrl = `${cafeConfig.siteUrl}/menu`;
+                if (typeof navigator !== 'undefined' && navigator.share) {
+                  navigator
+                    .share({
+                      title: 'Pizzana Menu | Pizza & Pasta in Kharghar',
+                      text: 'Explore the Pizzana menu in Sector 7, Kharghar.',
+                      url: shareUrl,
+                    })
+                    .catch(() => {});
+                } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                  navigator.clipboard
+                    .writeText(shareUrl)
+                    .then(() => {
+                      setCopiedShare(true);
+                      window.setTimeout(() => setCopiedShare(false), 2200);
+                    })
+                    .catch(() => {});
+                }
+              }}
+              aria-label="Share the Pizzana menu link"
+            >
+              {copiedShare ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
+              <span>{copiedShare ? 'Link copied' : 'Share'}</span>
+            </button>
+          </div>
         </div>
 
         {isSearching ? (
@@ -375,12 +409,16 @@ export function MenuExperience() {
           </p>
         ) : (
           <>
-            <h1>
+            <p className="pz-mp-tagline">
               <span className="hc-mp-mask">
                 <i>{activeCollection.headline}</i>
               </span>
-            </h1>
-            <p className="hc-mp-sub">{activeCollection.subcopy}</p>
+            </p>
+            <h1 className="pz-mp-seo-h1">Explore the Pizzana Menu</h1>
+            <p className="hc-mp-sub">
+              Explore the Pizzana menu in Kharghar, featuring veg and non-veg pizzas, pasta,
+              sandwiches, sides and desserts.
+            </p>
           </>
         )}
       </header>
@@ -431,16 +469,21 @@ export function MenuExperience() {
                         )}
                       </div>
                     </div>
-                    {cat.badgeImage && (
-                      <div className="hc-mp-cat-thumb">
-                        <img
-                          src={cat.badgeImage}
-                          alt={`${cat.title} showcase at Pizzana`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    )}
+                    {cat.badgeImage && (() => {
+                      const thumbDims = getImageDimensions(cat.badgeImage);
+                      return (
+                        <div className="hc-mp-cat-thumb">
+                          <img
+                            src={cat.badgeImage}
+                            alt={getMenuCategoryAlt(cat.id, cat.title)}
+                            width={thumbDims.width}
+                            height={thumbDims.height}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {isMatrix && (

@@ -11,10 +11,18 @@ import '@/styles/globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(cafeConfig.siteUrl),
   title: {
-    default: `${cafeConfig.brand.name} — Pizzas & Crust Sandwiches in Sector 7, Kharghar`,
-    template: `%s | ${cafeConfig.brand.name}`,
+    default: 'Pizzana | Pizza & Pasta in Kharghar, Navi Mumbai',
+    template: '%s',
   },
-  description: cafeConfig.brand.tagline,
+  description:
+    'Discover Pizzana in Kharghar, Navi Mumbai. Explore our pizzas, pasta, sandwiches, sides and desserts. View the menu and find directions.',
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: '/icon.png',
     apple: '/icon.png',

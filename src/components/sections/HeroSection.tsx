@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions } from '@/lib/images';
 import { PizzaWheelPlaceholder } from '@/components/brand/PizzaDoodles';
 import { PillButton } from '@/components/ui/PillButton';
 import './HeroSection.css';
@@ -208,7 +209,7 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
           <h1>
             <span className="hc-hero-line">
               <span>{cafeConfig.hero.headlineLine1}</span>
-            </span>
+            </span>{' '}
             <span className="hc-hero-line">
               <span>{cafeConfig.hero.headlineLine2}</span>
             </span>
@@ -252,18 +253,23 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
               <div className="hc-hero-empty">
                 <PizzaWheelPlaceholder />
               </div>
-              {cafeConfig.hero.slides.map((slide, idx) => (
-                <img
-                  key={slide.id}
-                  src={slide.src}
-                  alt={idx === activeIdx ? slide.alt : ''}
-                  aria-hidden={idx !== activeIdx}
-                  className="hc-hero-img"
-                  draggable={false}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={idx === 0 ? 'high' : 'auto'}
-                />
-              ))}
+              {cafeConfig.hero.slides.map((slide, idx) => {
+                const dims = getImageDimensions(slide.src);
+                return (
+                  <img
+                    key={slide.id}
+                    src={slide.src}
+                    alt={idx === activeIdx ? slide.alt : ''}
+                    aria-hidden={idx !== activeIdx}
+                    width={dims.width}
+                    height={dims.height}
+                    className="hc-hero-img"
+                    draggable={false}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                  />
+                );
+              })}
             </div>
           </div>
 

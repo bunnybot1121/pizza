@@ -276,6 +276,40 @@
   background: var(--brand-yellow);
 }
 
+.pz-mp-top-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pz-mp-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--duration-fast) ease;
+}
+
+.pz-mp-share-btn:hover,
+.pz-mp-share-btn:focus-visible {
+  background: var(--brand-yellow);
+}
+
+.pz-mp-share-btn:focus-visible,
+.pz-mp-back-link:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
 .hc-mp-kicker {
   display: inline-block;
   font-size: 0.78rem;
@@ -285,7 +319,7 @@
   color: var(--ink-muted);
 }
 
-.hc-mp-hero h1 {
+.hc-mp-hero .pz-mp-tagline {
   margin: 0.2rem 0 0;
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 84;
@@ -293,6 +327,17 @@
   font-size: clamp(2.35rem, 5.8vw, 4.5rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
+}
+
+.pz-mp-seo-h1 {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 36;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
 }
 
 .hc-mp-mask {

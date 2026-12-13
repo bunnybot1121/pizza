@@ -5,9 +5,11 @@ import { StoryShowcase } from '@/components/sections/StoryShowcase';
 import { CoffeeMarquee } from '@/components/sections/CoffeeMarquee';
 
 export const metadata = buildPageMetadata({
-  title: 'About Pizzana — Kharghar Pizzeria',
-  description: `About ${cafeConfig.brand.name} at Swarna Society, Sector 7, Kharghar, Navi Mumbai.`,
-  path: '/about',
+  title: 'Our Story — Pizzana in Sector 7, Kharghar',
+  description: `Story archive for ${cafeConfig.brand.name} at Swarna Society, Sector 7, Kharghar, Navi Mumbai.`,
+  path: '/our-story',
+  canonicalPath: '/about',
+  noindex: true,
 });
 
 export default function OurStoryPage() {

@@ -4,6 +4,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions } from '@/lib/images';
 import './CoffeeMarquee.css';
 
 export function CoffeeMarquee() {
@@ -232,15 +233,21 @@ export function CoffeeMarquee() {
       );
     }
 
+    const src = item.src ?? '';
+    const dims = getImageDimensions(src);
+    const isPrimarySet = keySuffix === 'a';
     return (
       <figure
         key={`${item.id}-${keySuffix}`}
         className={`hc-cm-card hc-cm-photo-card is-${silhouette}`}
       >
         <img
-          src={item.src}
-          alt={item.alt ?? ''}
-          loading="lazy"
+          src={src}
+          alt={isPrimarySet ? item.alt ?? '' : ''}
+          aria-hidden={!isPrimarySet ? true : undefined}
+          width={dims.width}
+          height={dims.height}
+          loading={isPrimarySet && idx < 5 ? 'eager' : 'lazy'}
           decoding="async"
         />
       </figure>
@@ -258,7 +265,7 @@ export function CoffeeMarquee() {
         <h2 id="hc-cm-heading">
           <span className="hc-cm-mask">
             <i>{cafeConfig.showcase.headingLine1}</i>
-          </span>
+          </span>{' '}
           <span className="hc-cm-mask">
             <i>{cafeConfig.showcase.headingLine2}</i>
           </span>

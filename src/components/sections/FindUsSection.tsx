@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { DistrictLogo, GoogleMapsLogo, SwiggyLogo } from '@/components/brand/PlatformLogos';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions } from '@/lib/images';
 import { formatMinutes, getFallbackHoursLabel, getLiveCafeStatus } from '@/lib/hours';
 import { QrMenuModal } from '@/components/ui/QrMenuModal';
 import './FindUsSection.css';
@@ -271,7 +272,7 @@ export function FindUsSection() {
           <h2 id="hc-fu-heading">
             <span className="hc-fu-mask">
               <i>{loc.headingLine1}</i>
-            </span>
+            </span>{' '}
             <span className="hc-fu-mask">
               <i>{loc.headingLine2}</i>
             </span>
@@ -418,11 +419,20 @@ export function FindUsSection() {
                 />
               ) : (
                 <div className="hc-fu-map-preview">
-                  <img
-                    src="/images/pizzana_table_spread_paneer.webp"
-                    alt={`Pizza table spread with paneer pie and mini bites at ${cafeConfig.brand.name} Sector 7, Kharghar`}
-                    className="hc-fu-preview-img"
-                  />
+                  {(() => {
+                    const dims = getImageDimensions('/images/pizzana_table_spread_paneer.webp');
+                    return (
+                      <img
+                        src="/images/pizzana_table_spread_paneer.webp"
+                        alt={`Pizza table spread with paneer pie and mini bites at ${cafeConfig.brand.name} Sector 7, Kharghar`}
+                        width={dims.width}
+                        height={dims.height}
+                        className="hc-fu-preview-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    );
+                  })()}
                   <div className="hc-fu-preview-overlay">
                     <span className="hc-fu-overlay-badge">
                       Swarna Society · Sector 7

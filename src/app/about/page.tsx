@@ -5,8 +5,8 @@ import { StoryShowcase } from '@/components/sections/StoryShowcase';
 import { CoffeeMarquee } from '@/components/sections/CoffeeMarquee';
 
 export const metadata = buildPageMetadata({
-  title: 'About Pizzana — Kharghar Pizzeria',
-  description: `About ${cafeConfig.brand.name} in Swarna Society, Sector 7, Kharghar: veg & non-veg pizzas, pizza-crust sandwiches, salads, and late-evening dining.`,
+  title: 'About Pizzana | Pizzeria in Kharghar',
+  description: `Learn about ${cafeConfig.brand.name} in Sector 7, Kharghar. Enjoy veg and non-veg pizzas, pasta, pizza-crust sandwiches, salads, and evening dining in Navi Mumbai.`,
   path: '/about',
 });
 

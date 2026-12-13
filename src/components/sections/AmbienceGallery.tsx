@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { cafeConfig } from '@/config/cafe.config';
+import { getImageDimensions } from '@/lib/images';
 import { PillButton } from '@/components/ui/PillButton';
 import './AmbienceGallery.css';
 
@@ -191,7 +192,7 @@ export function AmbienceGallery() {
         <h1>
           <span className="hc-am-mask">
             <i>{cafeConfig.ambience.headingLine1}</i>
-          </span>
+          </span>{' '}
           <span className="hc-am-mask">
             <i className="hc-am-accent">{cafeConfig.ambience.headingLine2}</i>
           </span>
@@ -218,12 +219,19 @@ export function AmbienceGallery() {
               aria-label={`Open full view: ${photo.caption}`}
             >
               <span className="hc-am-tape" aria-hidden="true" />
-              <img
-                src={photo.src}
-                alt={photo.caption}
-                loading={index < 4 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
+              {(() => {
+                const dims = getImageDimensions(photo.src);
+                return (
+                  <img
+                    src={photo.src}
+                    alt={photo.caption}
+                    width={dims.width}
+                    height={dims.height}
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                );
+              })()}
               <span className="hc-am-cap">{photo.caption}</span>
             </button>
           </figure>
@@ -246,10 +254,10 @@ export function AmbienceGallery() {
         <p>{cafeConfig.ambience.closingCopy}</p>
         <div className="hc-am-close-actions">
           <PillButton href={cafeConfig.location.googleMapsUrl} external variant="solid">
-            Get Directions
+            Get Directions to Pizzana
           </PillButton>
           <PillButton href="/menu" variant="ghost">
-            Explore Menu
+            Explore the Pizzana Menu
           </PillButton>
         </div>
       </section>
