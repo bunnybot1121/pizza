@@ -54,7 +54,7 @@
 - `sitemap.xml` (`200`): Lists `/`, `/menu`, `/about`, `/gallery` cleanly
 - External link HTTP status verification (`BypassSandbox: true`):
   - `https://pizzanaa.vercel.app/` -> `200`
-  - `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/...` & `https://www.google.com/maps/dir/?api=1&destination=19.0354913%2C73.0634099` -> `200` (verified live Business Profile & route panel in Chromium)
+  - `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/...` & `https://www.google.com/maps/dir/?api=1&destination=Pizzana%2C+Shop+No.+19%2C+Swarna+Society%2C+Sector+7%2C+Kharghar%2C+Navi+Mumbai&destination_place_id=ChIJfcMwes_D5zsRs92yTmVlSrY` -> `200` (verified live Business Profile & Place-ID route panel in Chromium)
   - `https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai` -> `200`
   - `https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai/book` -> `200`
   - `https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874` -> `202` (CDN bot challenge on non-browser client)

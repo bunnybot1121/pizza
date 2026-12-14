@@ -54,7 +54,7 @@ export function HighlightsCarousel() {
           y: absOffset * 16,
           scale: absOffset === 0 ? 1 : Math.max(0.7, 1 - absOffset * 0.14),
           rotation: offset * 3.5,
-          opacity: absOffset > visibleLimit ? 0 : 1 - absOffset * 0.28,
+          opacity: absOffset === 0 ? 1 : absOffset > visibleLimit ? 0 : Math.max(0.28, 1 - absOffset * 0.34),
           zIndex: 20 - absOffset,
           pointerEvents: (absOffset > visibleLimit ? 'none' : 'auto') as 'none' | 'auto',
         };
@@ -73,13 +73,14 @@ export function HighlightsCarousel() {
         const priceBadge = card.querySelector('.hc-mh-price');
         if (priceBadge) {
           if (immediate || reducedMotionRef.current) {
-            gsap.set(priceBadge, { scale: absOffset === 0 ? 1 : 0 });
+            gsap.set(priceBadge, { scale: absOffset === 0 ? 1 : 0, opacity: absOffset === 0 ? 1 : 0 });
           } else {
             gsap.to(priceBadge, {
               scale: absOffset === 0 ? 1 : 0,
+              opacity: absOffset === 0 ? 1 : 0,
               rotation: absOffset === 0 ? 0 : -40,
-              duration: absOffset === 0 ? 0.65 : 0.28,
-              delay: absOffset === 0 ? 0.35 : 0,
+              duration: absOffset === 0 ? 0.55 : 0.12,
+              delay: absOffset === 0 ? 0.3 : 0,
               ease: absOffset === 0 ? 'back.out(2.5)' : 'power2.in',
               overwrite: 'auto',
             });
@@ -103,16 +104,44 @@ export function HighlightsCarousel() {
       const words = sectionRef.current?.querySelectorAll('.hc-mh-word');
       if (!words?.length) return;
 
+      gsap.killTweensOf(words);
+
       if (reducedMotionRef.current) {
-        gsap.set(words[prev], { opacity: 0 });
-        gsap.set(words[next], { opacity: 0.24, yPercent: 0 });
+        words.forEach((word, idx) => {
+          gsap.set(word, {
+            opacity: idx === next ? 0.22 : 0,
+            visibility: idx === next ? 'visible' : 'hidden',
+            yPercent: idx === next ? 0 : -105,
+          });
+        });
       } else {
-        gsap.to(words[prev], { yPercent: -110, opacity: 0, duration: 0.55, ease: 'power3.in', overwrite: 'auto' });
-        gsap.fromTo(
-          words[next],
-          { yPercent: 110, opacity: 0 },
-          { yPercent: 0, opacity: 0.24, duration: 0.85, ease: 'power3.out', delay: 0.18, overwrite: 'auto' }
-        );
+        words.forEach((word, idx) => {
+          if (idx !== next && idx !== prev) {
+            gsap.set(word, { opacity: 0, yPercent: -105, visibility: 'hidden' });
+          }
+        });
+        gsap.set(words[next], { yPercent: 105, opacity: 0, visibility: 'hidden' });
+        gsap.to(words[prev], {
+          yPercent: -105,
+          opacity: 0,
+          duration: 0.16,
+          ease: 'power2.in',
+          overwrite: true,
+          onComplete: () => {
+            gsap.set(words[prev], { visibility: 'hidden' });
+          },
+        });
+        gsap.to(words[next], {
+          yPercent: 0,
+          opacity: 0.22,
+          duration: 0.5,
+          delay: 0.18,
+          ease: 'power3.out',
+          overwrite: true,
+          onStart: () => {
+            gsap.set(words[next], { visibility: 'visible' });
+          },
+        });
       }
     },
     [layoutCards, total]
@@ -122,9 +151,9 @@ export function HighlightsCarousel() {
     reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = gsap.context(() => {
       layoutCards(true);
-      gsap.set('.hc-mh-word', { yPercent: 110, opacity: 0 });
+      gsap.set('.hc-mh-word', { yPercent: 105, opacity: 0, visibility: 'hidden' });
       const firstWord = sectionRef.current?.querySelectorAll('.hc-mh-word')[0];
-      if (firstWord) gsap.set(firstWord, { yPercent: 0, opacity: 0.24 });
+      if (firstWord) gsap.set(firstWord, { yPercent: 0, opacity: 0.22, visibility: 'visible' });
       gsap.set('.hc-mh-fill', { scaleX: 1 / total });
 
       if (reducedMotionRef.current) return;
@@ -238,8 +267,11 @@ export function HighlightsCarousel() {
 
       <div className="hc-mh-wrap">
         <div className="hc-mh-words" aria-hidden="true">
-          {dishes.map((dish) => (
-            <span key={dish.slot} className="hc-mh-word">
+          {dishes.map((dish, idx) => (
+            <span
+              key={dish.slot}
+              className={`hc-mh-word${idx === activeIdx ? ' is-active' : ''}`}
+            >
               {dish.category}
             </span>
           ))}
