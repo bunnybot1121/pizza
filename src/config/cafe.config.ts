@@ -1,8 +1,5 @@
 import type { CafeBrandConfig } from './types';
 
-const GOOGLE_MAPS_DIRECTIONS_URL =
-  'https://www.google.com/maps/dir/?api=1&destination=Pizzana%2C+Shop+No.+19%2C+Swarna+Society%2C+Sector+7%2C+Kharghar%2C+Navi+Mumbai&destination_place_id=ChIJfcMwes_D5zsRs92yTmVlSrY';
-
 const GOOGLE_MAPS_PLACE_URL =
   'https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12';
 
@@ -57,7 +54,7 @@ export const cafeConfig: CafeBrandConfig = {
     primaryBtn: { label: 'Explore Menu', href: '/menu' },
     secondaryBtn: {
       label: 'Get Directions',
-      href: GOOGLE_MAPS_DIRECTIONS_URL,
+      href: GOOGLE_MAPS_PLACE_URL,
       external: true,
     },
     stickerLabel: 'Listed Rating',
@@ -495,7 +492,7 @@ export const cafeConfig: CafeBrandConfig = {
     phoneDisplay: '074000 66464',
     phoneHref: 'tel:+917400066464',
     alternatePhoneDisplay: '+91 84240 11794 (District listing)',
-    googleMapsUrl: GOOGLE_MAPS_DIRECTIONS_URL,
+    googleMapsUrl: GOOGLE_MAPS_PLACE_URL,
     googleMapsEmbedUrl:
       'https://www.google.com/maps?q=Pizzana,+Shop+No.+19,+Swarna+Society,+Sector+7,+Kharghar,+Navi+Mumbai&hl=en&z=17&output=embed',
     swiggyUrl: 'https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874',
@@ -1059,8 +1056,8 @@ export const cafeConfig: CafeBrandConfig = {
     ],
     verifiedChannels: [
       {
-        name: 'Google Maps Directions',
-        href: GOOGLE_MAPS_DIRECTIONS_URL,
+        name: 'Pizzana on Google Maps',
+        href: GOOGLE_MAPS_PLACE_URL,
         kind: 'maps',
       },
       {

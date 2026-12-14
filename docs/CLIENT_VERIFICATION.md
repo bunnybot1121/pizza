@@ -9,7 +9,6 @@ All verified public listing facts used across the application are centralized in
 - **Business Name:** Pizzana (Marathi script on Maps: `पिझ्झाना`)
 - **Coordinates:** `19.0354913, 73.0634099`
 - **Google Maps URL:** `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12`
-- **Google Maps Directions URL:** `https://www.google.com/maps/dir/?api=1&destination=Pizzana%2C+Shop+No.+19%2C+Swarna+Society%2C+Sector+7%2C+Kharghar%2C+Navi+Mumbai&destination_place_id=ChIJfcMwes_D5zsRs92yTmVlSrY`
 - **Address:** Shop No. 19, Swarna Society, Sector 7, Kharghar, Navi Mumbai, Maharashtra 410210
 - **Primary Google Maps Phone:** `074000 66464` (`tel:+917400066464`)
 - **Verified Ordering Channel (Swiggy):** `https://www.swiggy.com/city/mumbai/pizzana-kharghar-rest1468874`

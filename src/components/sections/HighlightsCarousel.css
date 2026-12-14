@@ -349,7 +349,7 @@
 }
 
 .hc-mh-combos {
-  max-width: 960px;
+  max-width: 1080px;
   margin: clamp(3rem, 6vw, 4.5rem) auto 0;
   padding: 0 1.25rem;
   text-align: center;
@@ -377,14 +377,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem 1.3rem;
+  gap: 0.9rem;
+  padding: 0.9rem 1.2rem;
   border: var(--border-dashed);
   border-radius: var(--radius-ticket);
   background: var(--surface-card);
   text-align: left;
-  width: fit-content;
-  max-width: min(100%, 40rem);
+  width: min(100%, 31.25rem);
   box-sizing: border-box;
   overflow-wrap: break-word;
   transition: transform 0.45s var(--ease-pop), background-color 0.3s;
@@ -405,16 +404,16 @@
 
 .hc-mh-ticket span {
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.35;
 }
 
 .hc-mh-ticket b {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.02rem, 1.25vw, 1.24rem);
+  font-size: clamp(0.95rem, 1.08vw, 1.08rem);
   line-height: 1.2;
-  padding-left: 1rem;
+  padding-left: 0.85rem;
   border-left: var(--border-dashed);
   white-space: nowrap;
   flex: 0 0 auto;
