@@ -87,22 +87,22 @@ export function HeroSection({ isReady = true }: HeroSectionProps) {
       const activeImg = sectionRef.current?.querySelectorAll('.hc-hero-img')[currentIdxRef.current];
       const tl = gsap.timeline({ paused: !isReady, defaults: { ease: 'power3.out' } });
 
-      tl.from('.hc-hero-kicker span', { y: 8, duration: 0.38, clearProps: 'transform' }, 0.02)
-        .from('.hc-hero-line > span', { y: 12, duration: 0.46, stagger: 0.06, clearProps: 'transform' }, 0.04);
+      tl.from('.hc-hero-kicker span', { y: 8, duration: 0.55, clearProps: 'transform' }, 0.04)
+        .from('.hc-hero-line > span', { y: 12, duration: 0.65, stagger: 0.1, clearProps: 'transform' }, 0.08);
 
       if (activeImg) {
-        tl.from(activeImg, { scale: 1.08, duration: 0.9, ease: 'power3.out' }, 0.08);
+        tl.from(activeImg, { scale: 1.08, duration: 1.25, ease: 'power3.out' }, 0.12);
       }
       if (squigPath) {
-        tl.to(squigPath, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 0.35);
+        tl.to(squigPath, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.45);
       }
 
-      tl.from('.hc-hero-copy, .hc-hero-cta', { y: 14, duration: 0.55, stagger: 0.07, clearProps: 'transform' }, 0.25)
-        .from('.hc-hero-outline', { opacity: 0, duration: 0.55 }, 0.4)
-        .from('.hc-hero-feat', { y: 14, duration: 0.45, stagger: 0.05, clearProps: 'transform' }, 0.45)
-        .from('.hc-hero-ctrl', { y: -10, duration: 0.45, clearProps: 'transform' }, 0.5)
-        .from('.hc-hero-badge', { scale: 0, rotation: -60, duration: 0.65, ease: 'back.out(2)' }, 0.55)
-        .from('.hc-hero-sticker', { scale: 0, rotation: 10, duration: 0.65, ease: 'back.out(2.2)' }, 0.62);
+      tl.from('.hc-hero-copy, .hc-hero-cta', { y: 14, duration: 0.72, stagger: 0.1, clearProps: 'transform' }, 0.35)
+        .from('.hc-hero-outline', { opacity: 0, duration: 0.75 }, 0.55)
+        .from('.hc-hero-feat', { y: 14, duration: 0.6, stagger: 0.08, clearProps: 'transform' }, 0.62)
+        .from('.hc-hero-ctrl', { y: -10, duration: 0.6, clearProps: 'transform' }, 0.68)
+        .from('.hc-hero-badge', { scale: 0, rotation: -60, duration: 0.85, ease: 'back.out(2)' }, 0.75)
+        .from('.hc-hero-sticker', { scale: 0, rotation: 10, duration: 0.85, ease: 'back.out(2.2)' }, 0.84);
 
       introTlRef.current = tl;
 
