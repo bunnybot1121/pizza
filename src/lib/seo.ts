@@ -89,6 +89,7 @@ export function buildCafeJsonLd() {
       addressCountry: 'IN',
     },
     telephone: cafeConfig.location.phoneDisplay,
+    ...(cafeConfig.location.email ? { email: cafeConfig.location.email } : {}),
     potentialAction: {
       '@type': 'ReserveAction',
       target: {

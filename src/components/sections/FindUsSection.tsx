@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Check,
   Copy,
+  Mail,
   Map as MapIcon,
   Phone,
   QrCode,
@@ -373,6 +374,12 @@ export function FindUsSection() {
                 <QrCode size={14} aria-hidden="true" />
                 <span>Table QR Menu</span>
               </button>
+              {loc.email && (
+                <a href={`mailto:${loc.email}`} className="pz-fu-textlink pz-fu-email-link">
+                  <Mail size={14} aria-hidden="true" />
+                  <span>{loc.email}</span>
+                </a>
+              )}
             </div>
 
             <div className="hc-fu-chips" aria-label="Pizzeria highlights">

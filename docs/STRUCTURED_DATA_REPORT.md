@@ -14,7 +14,8 @@
 | `logo` | `https://pizzanaa.vercel.app/images/brand/pizzana-crest.webp` | Verified WebP (`512×512`) |
 | `image` | Array (`og-cover.webp`, `pizzana_paneer_makhani.webp`, `pizzana_hero_paneer_peppers.webp`, `gen_pasta_bowl.webp`) | Authentic local dishes & OG card |
 | `description` | Matches `cafeConfig.brand.tagline` | Consistent with brand identity |
-| `telephone` | `074000 66464` | Matches visible `tel:` CTAs & footer |
+| `telephone` | `+91 91670 77066` | Matches visible `tel:` CTAs & footer |
+| `email` | `pizzana2026@gmail.com` | Matches visible `mailto:` CTAs in `#find-us` & footer |
 | `address` (`PostalAddress`) | `Shop No. 19, Swarna Society`, `Sector 7, Kharghar`, `Maharashtra`, `410210`, `IN` | Matches Visit Us & footer copy |
 | `geo` (`GeoCoordinates`) | `latitude: 19.0354913`, `longitude: 73.0634099` | Exact supplied coordinates |
 | `hasMap` | `https://www.google.com/maps/place/Pizzana/@19.0354913,73.0634099,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c3cf7a30c37d:0xb64a65654eb2ddb3!8m2!3d19.0354913!4d73.0634099!16s%2Fg%2F11zxf9hn12` | Points directly to Pizzana's verified Google Maps Place listing (`cid=13135426028172500403`) |

@@ -489,9 +489,9 @@ export const cafeConfig: CafeBrandConfig = {
       'Sector 7, Kharghar',
       'Navi Mumbai, Maharashtra 410210',
     ],
-    phoneDisplay: '074000 66464',
-    phoneHref: 'tel:+917400066464',
-    alternatePhoneDisplay: '+91 84240 11794 (District listing)',
+    phoneDisplay: '+91 91670 77066',
+    phoneHref: 'tel:+919167077066',
+    alternatePhoneDisplay: '074000 66464 (Google Maps listing)',
     googleMapsUrl: GOOGLE_MAPS_PLACE_URL,
     googleMapsEmbedUrl:
       'https://www.google.com/maps?q=Pizzana,+Shop+No.+19,+Swarna+Society,+Sector+7,+Kharghar,+Navi+Mumbai&hl=en&z=17&output=embed',
@@ -499,7 +499,7 @@ export const cafeConfig: CafeBrandConfig = {
     districtBookUrl:
       'https://www.district.in/dining/mumbai/pizzana-1-kharghar-navi-mumbai/book',
     whatsappNumber: null,
-    email: null,
+    email: 'pizzana2026@gmail.com',
     hoursVarianceNote:
       'Listed hours are 1:00 pm – 11:45 pm daily; Friday late-night closing varies across public listings — please call before late arrivals.',
     serviceChips: [

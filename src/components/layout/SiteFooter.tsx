@@ -208,6 +208,13 @@ export function SiteFooter() {
               {cafeConfig.location.phoneDisplay}
             </a>
           </p>
+          {cafeConfig.location.email && (
+            <p>
+              <a className="hc-ft-link pz-ft-email" href={`mailto:${cafeConfig.location.email}`}>
+                {cafeConfig.location.email}
+              </a>
+            </p>
+          )}
         </div>
 
         <div className="hc-ft-col">

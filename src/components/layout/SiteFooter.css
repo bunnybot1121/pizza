@@ -217,6 +217,12 @@
   transition: transform 0.35s var(--ease-pop), color 0.3s;
 }
 
+.pz-ft-email {
+  font-size: clamp(0.95rem, 1.12vw, 1.05rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .hc-ft-link::after {
   content: "";
   position: absolute;
